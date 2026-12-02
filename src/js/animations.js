@@ -1,10 +1,14 @@
-
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createFluid } from '@elementalfx/fluid';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Cegah lonjakan tinggi viewport saat address bar mobile muncul/hilang
+ScrollTrigger.config({
+  ignoreMobileResize: true
+});
 
 function scrambleHeroWord(el) {
   const finalStr = el.dataset.text || el.textContent;
@@ -29,19 +33,29 @@ function scrambleHeroWord(el) {
 }
 
 export function initEnigmaMotion() {
-  // 1. Lenis Smooth Scroll
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice =
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.innerWidth <= 768 ||
+    'ontouchstart' in window;
 
-  const lenis = new Lenis({
-    duration: prefersReducedMotion ? 0.75 : 1.35,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: !prefersReducedMotion
-  });
+  // 1. Lenis hanya untuk desktop non-touch agar mobile mulus & diam saat berhenti scroll
+  let lenis = null;
 
-  lenis.on('scroll', ScrollTrigger.update);
+  if (!isTouchDevice) {
+    lenis = new Lenis({
+      duration: prefersReducedMotion ? 0.75 : 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: !prefersReducedMotion
+    });
 
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const pauseScroll = () => lenis?.stop();
+  const resumeScroll = () => lenis?.start();
 
   // 2. Continuous 3D Logo Rotation
   const navLogo = document.getElementById('brandFlipLogo');
@@ -67,7 +81,7 @@ export function initEnigmaMotion() {
   const cursor = document.getElementById('customCursor');
   const cursorLabel = document.getElementById('cursorLabel');
 
-  if (cursor) {
+  if (cursor && !isTouchDevice) {
     const setX = gsap.quickSetter(cursor, 'x', 'px');
     const setY = gsap.quickSetter(cursor, 'y', 'px');
 
@@ -102,11 +116,14 @@ export function initEnigmaMotion() {
 
       if (target) {
         cursor.classList.add('expanded');
-        cursorLabel.textContent =
-          target.getAttribute('data-cursor') || '';
+        if (cursorLabel) {
+          cursorLabel.textContent = target.getAttribute('data-cursor') || '';
+        }
       } else {
         cursor.classList.remove('expanded');
-        cursorLabel.textContent = '';
+        if (cursorLabel) {
+          cursorLabel.textContent = '';
+        }
       }
     });
   }
@@ -126,36 +143,32 @@ export function initEnigmaMotion() {
 
   // 4A. WEBGL LIQUID SMOKE
   let menuOpen = false;
-let menuScrollY = 0;
-let menuSmokeFluid = null;
-let menuSmokeReady = false;
+  let menuSmokeFluid = null;
+  let menuSmokeReady = false;
 
   if (menuOverlay) {
     try {
       menuSmokeFluid = createFluid(menuOverlay, {
-  preset: 'smoke',
-  mode: 'background',
-  interactive: true,
-  ambient: 0,
-  brightness: 0.18,
-  dyeDissipation: 0.94,
-  velocityDissipation: 0.22,
-  curl: 24,
-  splatRadius: 0.08,
-  splatForce: 2400,
-  shading: 1,
-  opacity: 0.55,
-  quality: 'auto',
-  maxPixelRatio: 1.5,
-  respectReducedMotion: true,
-  pauseOffscreen: true,
-  zIndex: 4
-});
+        preset: 'smoke',
+        mode: 'background',
+        interactive: true,
+        ambient: 0,
+        brightness: 0.18,
+        dyeDissipation: 0.94,
+        velocityDissipation: 0.22,
+        curl: 24,
+        splatRadius: 0.08,
+        splatForce: 2400,
+        shading: 1,
+        opacity: 0.55,
+        quality: 'auto',
+        maxPixelRatio: 1.5,
+        respectReducedMotion: true,
+        pauseOffscreen: true,
+        zIndex: 4
+      });
     } catch (error) {
-      console.error(
-        'NOCTIS could not create the WebGL smoke effect:',
-        error
-      );
+      console.error('NOCTIS could not create the WebGL smoke effect:', error);
     }
 
     if (menuSmokeFluid) {
@@ -181,9 +194,7 @@ let menuSmokeReady = false;
           markMenuSmokeCanvas();
 
           if (available === false) {
-            console.warn(
-              'NOCTIS: WebGL fluid smoke is not supported on this device.'
-            );
+            console.warn('NOCTIS: WebGL fluid smoke is not supported on this device.');
             return;
           }
 
@@ -196,13 +207,9 @@ let menuSmokeReady = false;
           }
         })
         .catch((error) => {
-          console.error(
-            'NOCTIS liquid smoke initialization failed:',
-            error
-          );
+          console.error('NOCTIS liquid smoke initialization failed:', error);
         });
 
-      // Smoke burst when clicking or tapping the menu
       menuOverlay.addEventListener(
         'pointerdown',
         (event) => {
@@ -218,7 +225,6 @@ let menuSmokeReady = false;
         { passive: true }
       );
 
-      // Clean up WebGL resources when leaving the page
       window.addEventListener('pagehide', (event) => {
         if (!event.persisted) {
           menuSmokeCanvasObserver.disconnect();
@@ -229,93 +235,87 @@ let menuSmokeReady = false;
   }
 
   // 4B. MENU OPEN / CLOSE
-function setMenuOpen(open) {
-  if (!menuBtn || !menuOverlay || menuOpen === open) return;
+  function setMenuOpen(open) {
+    if (!menuBtn || !menuOverlay || menuOpen === open) return;
 
-  menuOpen = open;
+    menuOpen = open;
 
-  if (open) {
-    // Stop Lenis tanpa mengubah posisi scroll halaman
-    lenis.stop();
+    if (open) {
+      pauseScroll();
+      document.documentElement.classList.add('menu-open');
 
-    // Kunci scroll melalui overflow, bukan position fixed
-    document.documentElement.classList.add('menu-open');
+      if (menuSmokeFluid && menuSmokeReady) {
+        menuSmokeFluid.clear();
+        menuSmokeFluid.play();
+      }
 
-    if (menuSmokeFluid && menuSmokeReady) {
-      menuSmokeFluid.clear();
-      menuSmokeFluid.play();
-    }
+      menuOverlay.classList.add('open');
+      menuBtn.classList.add('active');
 
-    menuOverlay.classList.add('open');
-    menuBtn.classList.add('active');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      menuOverlay.setAttribute('aria-hidden', 'false');
 
-    menuBtn.setAttribute('aria-expanded', 'true');
-    menuOverlay.setAttribute('aria-hidden', 'false');
+      gsap.killTweensOf([...menuLinks, ...menuSocials]);
 
-    gsap.killTweensOf([...menuLinks, ...menuSocials]);
+      gsap.fromTo(
+        menuLinks,
+        {
+          y: 26,
+          opacity: 0,
+          filter: 'blur(7px)'
+        },
+        {
+          y: 0,
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.72,
+          ease: 'power3.out',
+          stagger: 0.085,
+          delay: 0.12
+        }
+      );
 
-    gsap.fromTo(
-      menuLinks,
-      {
-        y: 26,
+      gsap.fromTo(
+        menuSocials,
+        {
+          y: 12,
+          opacity: 0
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.48,
+          ease: 'power2.out',
+          stagger: 0.045,
+          delay: 0.48
+        }
+      );
+    } else {
+      gsap.killTweensOf([...menuLinks, ...menuSocials]);
+
+      gsap.to([...menuLinks, ...menuSocials], {
+        y: -10,
         opacity: 0,
-        filter: 'blur(7px)'
-      },
-      {
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        duration: 0.72,
-        ease: 'power3.out',
-        stagger: 0.085,
-        delay: 0.12
+        duration: 0.18,
+        ease: 'power2.in',
+        stagger: 0.018
+      });
+
+      menuOverlay.classList.remove('open');
+      menuBtn.classList.remove('active');
+
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuOverlay.setAttribute('aria-hidden', 'true');
+
+      if (menuSmokeFluid && menuSmokeReady) {
+        menuSmokeFluid.pause();
+        menuSmokeFluid.clear();
       }
-    );
 
-    gsap.fromTo(
-      menuSocials,
-      {
-        y: 12,
-        opacity: 0
-      },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.48,
-        ease: 'power2.out',
-        stagger: 0.045,
-        delay: 0.48
-      }
-    );
-
-  } else {
-    gsap.killTweensOf([...menuLinks, ...menuSocials]);
-
-    gsap.to([...menuLinks, ...menuSocials], {
-      y: -10,
-      opacity: 0,
-      duration: 0.18,
-      ease: 'power2.in',
-      stagger: 0.018
-    });
-
-    menuOverlay.classList.remove('open');
-    menuBtn.classList.remove('active');
-
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuOverlay.setAttribute('aria-hidden', 'true');
-
-    if (menuSmokeFluid && menuSmokeReady) {
-      menuSmokeFluid.pause();
-      menuSmokeFluid.clear();
+      document.documentElement.classList.remove('menu-open');
+      resumeScroll();
     }
-
-    // Buka kembali scroll tanpa memindahkan posisi halaman
-    document.documentElement.classList.remove('menu-open');
-
-    lenis.start();
   }
-}
 
   // MENU EVENTS
   if (menuBtn && menuOverlay) {
@@ -346,12 +346,16 @@ function setMenuOpen(open) {
         setMenuOpen(false);
 
         if (target) {
-          gsap.delayedCall(0.26, () =>
-            lenis.scrollTo(target, {
-              duration: 1.15,
-              lock: false
-            })
-          );
+          gsap.delayedCall(0.26, () => {
+            if (lenis) {
+              lenis.scrollTo(target, {
+                duration: 1.0,
+                lock: false
+              });
+            } else {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
         }
       });
     });
@@ -369,6 +373,7 @@ function setMenuOpen(open) {
     const tl = gsap.timeline({
       onComplete: () => {
         preloaderEl.style.display = 'none';
+        ScrollTrigger.refresh();
       }
     });
 
@@ -396,35 +401,47 @@ function setMenuOpen(open) {
       v: 100,
       duration: 1.35,
       ease: 'power2.inOut',
-
       onUpdate: () => {
         if (pctEl) pctEl.textContent = `${Math.floor(prog.v)}%`;
       },
-
       onComplete: dismissPreloader
     });
 
     setTimeout(dismissPreloader, 3200);
   }
 
-  // 6. HORIZONTAL SCROLL MANIFESTO GALLERY
+  // 6. HORIZONTAL SCROLL MANIFESTO GALLERY (JEDA 1 DETIK DI AWAL & AKHIR, SCRUB LANGSUNG)
+  const manifestoSection = document.getElementById('manifesto-horizontal');
   const track = document.getElementById('horizontalTrack');
 
-  if (track) {
-    const horizTween = gsap.to(track, {
-      xPercent: -66.666,
-      ease: 'none',
+  if (manifestoSection && track) {
+    const getHorizontalTravel = () =>
+      Math.max(1, track.scrollWidth - window.innerWidth);
 
+    // Durasi 1 detik jeda di awal & 1 detik jeda di akhir saat scroll
+    const manifestoTl = gsap.timeline({
       scrollTrigger: {
-        trigger: '#manifesto-horizontal',
+        trigger: manifestoSection,
+        start: 'top top',
+        end: () => `+=${Math.round(getHorizontalTravel() + window.innerHeight * 0.6)}`,
         pin: true,
-        scrub: 1,
-        end: () => `+=${window.innerWidth * 2}`
+        pinSpacing: true,
+        scrub: true,
+        invalidateOnRefresh: true
       }
     });
 
+    manifestoTl
+      .to({}, { duration: 1, ease: 'none' }) // Jeda ~1s saat masuk dari Hero ke Mini Manifesto
+      .to(track, {
+        x: () => -getHorizontalTravel(),
+        duration: 4,
+        ease: 'none'
+      })
+      .to({}, { duration: 1, ease: 'none' }); // Jeda ~1s di akhir Mini Manifesto sebelum ke Mystery Box
+
     gsap.utils.toArray('.manifesto-collage .art-frame').forEach((frame, i) => {
-      const shift = i % 2 === 0 ? -24 : 24;
+      const shift = i % 2 === 0 ? -18 : 18;
 
       gsap.fromTo(
         frame,
@@ -432,20 +449,19 @@ function setMenuOpen(open) {
         {
           x: shift,
           ease: 'none',
-
           scrollTrigger: {
-            trigger: '#manifesto-horizontal',
-            containerAnimation: horizTween,
-            start: 'left right',
-            end: 'right left',
-            scrub: true
+            trigger: manifestoSection,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+            invalidateOnRefresh: true
           }
         }
       );
     });
   }
 
-  // 7. MYSTERY BOX — ENIGMA CURTAIN & ZIPPER REVEAL
+  // 7. MYSTERY BOX — JEDA 1 DETIK LALU TERBUKA PENUH TANPA SMOOTHING BERLEBIH
   const mysterySection = document.getElementById('mystery-box');
   const mysteryFresco = document.getElementById('mysteryFrescoInner');
   const mysteryZipLayer = document.getElementById('mysteryZipLayer');
@@ -507,12 +523,11 @@ function setMenuOpen(open) {
           x: 0,
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          ease: 'power3.out',
-
+          duration: 0.65,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: mysterySection,
-            start: 'top 72%',
+            start: 'top 75%',
             once: true
           }
         }
@@ -523,74 +538,76 @@ function setMenuOpen(open) {
       scrollTrigger: {
         trigger: mysterySection,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * 2.2)}`,
+        end: () => `+=${Math.round(window.innerHeight * 2.1)}`,
         pin: mysterySection,
         pinSpacing: true,
-        scrub: 1,
-        anticipatePin: 1,
+        scrub: true,
         invalidateOnRefresh: true
       }
     });
+
+    // Jeda ~1s di awal Mystery Box sebelum animasi terbuka dimulai
+    mysteryTimeline.to({}, { duration: 1, ease: 'none' }, 0);
 
     // STAGE 1 — ZIPPER OPENS FROM RIGHT TO LEFT
     mysteryTimeline.to(
       mysteryCover,
       {
         clipPath: 'inset(0% 101% 0% 0%)',
-        duration: 0.36,
+        duration: 1.1,
         ease: 'none'
       },
-      0
+      1.0
     );
 
     mysteryTimeline.to(
       mysteryPull,
       {
         xPercent: -101,
-        duration: 0.36,
+        duration: 1.1,
         ease: 'none'
       },
-      0
+      1.0
     );
 
     mysteryTimeline.to(
       mysteryZipLayer || [mysteryCover, mysteryPull],
       {
         autoAlpha: 0,
-        duration: 0.03
+        duration: 0.08
       },
-      0.36
+      2.1
     );
 
-    // STAGE 2 — TOP & BOTTOM CURTAINS OPEN
+    // STAGE 2 — TOP & BOTTOM CURTAINS OPEN FULL
     mysteryTimeline.to(
       mysteryCurtainTop,
       {
         y: () => -(mysteryCurtainTop.offsetHeight - (window.innerWidth <= 768 ? 0 : 18)),
-        duration: 0.60,
-        ease: 'power2.inOut'
+        duration: 1.7,
+        ease: 'none'
       },
-      0.36
+      2.1
     );
 
     mysteryTimeline.to(
       mysteryCurtainBottom,
       {
         y: () => (mysteryCurtainBottom.offsetHeight - (window.innerWidth <= 768 ? 0 : 20)),
-        duration: 0.60,
-        ease: 'power2.inOut'
+        duration: 1.7,
+        ease: 'none'
       },
-      0.36
+      2.1
     );
 
     mysteryTimeline.to(
       mysteryFresco,
       {
         scale: 1,
-        duration: 0.60,
-        ease: 'power2.inOut'
+        duration: 1.7,
+        ease: 'none'
       },
-      0.36
+      2.1
     );
 
     // STAGE 3 — CTA APPEARS
@@ -600,41 +617,49 @@ function setMenuOpen(open) {
         {
           autoAlpha: 1,
           scale: 1,
-          duration: 0.18,
-          ease: 'power2.out'
+          duration: 0.5,
+          ease: 'none'
         },
-        0.78
+        3.3
       );
     }
 
-    // STAGE 4 — HOLD ARTWORK
+    // STAGE 4 — HOLD OPEN ARTWORK
     mysteryTimeline.to(
       {},
       {
-        duration: 0.32,
+        duration: 0.9,
         ease: 'none'
       },
-      0.96
+      3.8
     );
   }
 
-  // 8. SECTION HEADING SCROLL REVEALS
+  // 8. SECTION HEADING SCROLL REVEALS (TANPA SCRUB SMOOTHING ANEH)
   gsap.utils.toArray('.mega-serif-heading').forEach((heading) => {
     gsap.from(heading, {
-      y: 38,
+      y: 28,
       opacity: 0,
-      duration: 0.85,
-      ease: 'power3.out',
-
+      duration: 0.65,
+      ease: 'power2.out',
       scrollTrigger: {
         trigger: heading,
-        start: 'top 86%'
+        start: 'top 88%',
+        once: true
       }
     });
   });
+
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
+
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+  });
 }
 
-// TOP EXTRAITS — ENIGMA SCROLL SEQUENCE
+// TOP EXTRAITS — SCROLL SEQUENCE
 export function bindTopExtraitsScroll(totalCount, onSelectIdx) {
   if (!totalCount || typeof onSelectIdx !== 'function') return;
 
@@ -672,8 +697,7 @@ export function bindTopExtraitsScroll(totalCount, onSelectIdx) {
       end: () => `+=${Math.round(window.innerHeight * totalCount)}`,
       pin: true,
       pinSpacing: true,
-      scrub: 0.2,
-      anticipatePin: 1,
+      scrub: true,
       invalidateOnRefresh: true,
       onEnter: updateProduct,
       onEnterBack: updateProduct,

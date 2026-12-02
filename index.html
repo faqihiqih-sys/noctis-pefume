@@ -1975,6 +1975,9 @@
       }
 
       function closeDocCard() {
+        if (modal.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
         modal.classList.remove('is-open', 'is-shake');
         modal.setAttribute('aria-hidden', 'true');
         if (closeTimer) clearTimeout(closeTimer);
@@ -2055,6 +2058,9 @@
       if (!infoBtn || !popover) return;
 
       function setOpen(isOpen) {
+        if (!isOpen && popover.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
         popover.classList.toggle('is-open', isOpen);
         popover.setAttribute('aria-hidden', String(!isOpen));
         infoBtn.setAttribute('aria-expanded', String(isOpen));
@@ -2182,6 +2188,9 @@
 
       const hideAll = () => {
         [accountToast, cartToast].forEach((el) => {
+          if (el.contains(document.activeElement)) {
+            document.activeElement.blur();
+          }
           el.classList.remove('is-visible', 'is-shake');
           el.setAttribute('aria-hidden', 'true');
         });
@@ -2202,6 +2211,9 @@
 
         positionBelowAnchor(targetToast, anchorEl);
 
+        if (otherToast.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
         otherToast.classList.remove('is-visible', 'is-shake');
         otherToast.setAttribute('aria-hidden', 'true');
 
@@ -3181,3 +3193,4 @@
 </script>
 </body>
 </html>
+```[cite: 3]

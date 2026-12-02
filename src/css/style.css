@@ -3766,127 +3766,198 @@ html.menu-open .cherub-help-btn {
     white-space: nowrap !important;
   }
 
-  /* 2. MINI MANIFESTO */
+  /* 2. MINI MANIFESTO — PADAT, RAPAT & GAMBAR MELEBAR SEPERTI ENIGMA */
   .horizontal-section {
-    height: 100vh !important;
     height: 100svh !important;
-    min-height: 100vh !important;
+    min-height: 600px !important;
     background: #030303 !important;
     overflow: hidden !important;
   }
 
   .horizontal-track {
-    width: 705vw !important;
+    width: 516vw !important;
     height: 100% !important;
   }
 
   .horizontal-orbit-svg {
-    width: 705vw !important;
+    width: 516vw !important;
     height: 100% !important;
   }
 
   .h-panel {
-    width: 235vw !important;
+    width: 172vw !important;
+    flex: 0 0 172vw !important;
     height: 100% !important;
-    padding: 2.5rem 4vw !important;
+    padding: 0 !important;
   }
 
   .manifesto-collage {
     max-width: none !important;
     width: 100% !important;
     height: 100% !important;
+    position: relative !important;
   }
 
   .collage-mega-title {
-    font-size: clamp(2.25rem, 9.6vw, 3.1rem) !important;
+    font-size: clamp(2.25rem, 9.8vw, 3.15rem) !important;
     white-space: nowrap !important;
     width: auto !important;
+    z-index: 6 !important;
   }
 
-  .p1-title { top: 32% !important; left: 42% !important; transform: translate(-50%, -50%) !important; }
-  .p2-title { top: 30% !important; left: 59% !important; transform: translate(-50%, -50%) !important; }
-  .p3-title { top: 32% !important; left: 52% !important; transform: translate(-50%, -50%) !important; }
+  /* Judul & Tombol tiap Panel — padat & bertumpuk tipis dengan frame seperti Enigma */
+  .p1-title { top: 39% !important; left: 76vw !important; transform: translate(-50%, -50%) !important; }
+  .p2-title { top: 39% !important; left: 84vw !important; transform: translate(-50%, -50%) !important; }
+  .p3-title { top: 39% !important; left: 82vw !important; transform: translate(-50%, -50%) !important; }
 
-  .p1-btn { top: 44% !important; left: 42% !important; transform: translateX(-50%) !important; padding: 0.68rem 2.3rem !important; font-size: 0.56rem !important; }
-  .p2-btn { top: 42% !important; left: 59% !important; transform: translateX(-50%) !important; padding: 0.68rem 2.3rem !important; font-size: 0.56rem !important; }
-  .p3-btn { top: 44% !important; left: 52% !important; transform: translateX(-50%) !important; padding: 0.68rem 2.3rem !important; font-size: 0.56rem !important; }
+  .p1-btn { top: 49% !important; left: 76vw !important; transform: translateX(-50%) !important; padding: 0.65rem 2.25rem !important; font-size: 0.56rem !important; z-index: 6 !important; }
+  .p2-btn { top: 49% !important; left: 84vw !important; transform: translateX(-50%) !important; padding: 0.65rem 2.25rem !important; font-size: 0.56rem !important; z-index: 6 !important; }
+  .p3-btn { top: 49% !important; left: 82vw !important; transform: translateX(-50%) !important; padding: 0.65rem 2.25rem !important; font-size: 0.56rem !important; z-index: 6 !important; }
 
-  .collage-quote { top: 13% !important; left: 34% !important; right: auto !important; max-width: 270px !important; font-size: 0.8rem !important; line-height: 1.45 !important; }
-  .collage-side-note { top: 53% !important; bottom: auto !important; left: 58% !important; right: auto !important; max-width: 225px !important; font-size: 0.8rem !important; line-height: 1.45 !important; }
-  .collage-top-copy { top: 13% !important; left: 43% !important; right: auto !important; max-width: 290px !important; font-size: 0.8rem !important; line-height: 1.45 !important; }
-  .collage-bottom-copy { bottom: 13% !important; top: auto !important; left: 54% !important; right: auto !important; max-width: 260px !important; font-size: 0.78rem !important; line-height: 1.45 !important; }
-  .collage-top-center-copy { top: 14% !important; left: 41% !important; right: auto !important; max-width: 285px !important; font-size: 0.8rem !important; line-height: 1.45 !important; }
+  /* Teks narasi tiap Panel — rapat & sejajar dengan komposisi Enigma */
+  .collage-quote { top: 12% !important; left: 44vw !important; right: auto !important; max-width: 68vw !important; font-size: 0.78rem !important; line-height: 1.42 !important; z-index: 6 !important; }
+  .collage-side-note { top: 53% !important; bottom: auto !important; left: 114vw !important; right: auto !important; max-width: 52vw !important; font-size: 0.78rem !important; line-height: 1.42 !important; z-index: 6 !important; }
+  .collage-top-copy { top: 12% !important; left: 52vw !important; right: auto !important; max-width: 72vw !important; font-size: 0.78rem !important; line-height: 1.42 !important; z-index: 6 !important; }
+  .collage-bottom-copy { bottom: 13% !important; top: auto !important; left: 92vw !important; right: auto !important; max-width: 64vw !important; font-size: 0.76rem !important; line-height: 1.42 !important; z-index: 6 !important; }
+  .collage-top-center-copy { top: 12% !important; left: 52vw !important; right: auto !important; max-width: 72vw !important; font-size: 0.78rem !important; line-height: 1.42 !important; z-index: 6 !important; }
 
   .art-link-badge {
-    max-width: calc(100% - 20px) !important;
+    max-width: calc(100% - 18px) !important;
     font-size: 0.52rem !important;
     line-height: 1.35 !important;
   }
 
-  .frame-p1-left { top: 22% !important; left: 4% !important; width: 26% !important; height: 29% !important; }
-  .frame-p1-top-right { top: 7% !important; right: 11% !important; left: auto !important; width: 26% !important; height: 31% !important; }
-  .frame-p1-bottom-center { bottom: 10% !important; top: auto !important; left: 34% !important; width: 21% !important; height: 36% !important; }
-  .frame-p2-mid-left { top: 31% !important; left: 14% !important; width: 25% !important; height: 27% !important; }
-  .frame-p2-tondo { bottom: 11% !important; top: auto !important; left: 34% !important; width: clamp(175px, 46vw, 215px) !important; height: clamp(175px, 46vw, 215px) !important; }
-  .frame-p2-right { top: 15% !important; right: 3% !important; left: auto !important; width: 21% !important; height: 40% !important; }
-  .frame-p3-left { top: 15% !important; left: 10% !important; width: 19% !important; height: 41% !important; }
-  .frame-p3-bottom-center { bottom: 11% !important; top: auto !important; left: 33% !important; width: 26% !important; height: 25% !important; }
-  .frame-p3-right { top: 14% !important; right: 4% !important; left: auto !important; width: 24% !important; height: 46% !important; }
+  .art-frame .classical-art-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
 
-  /* 3. MYSTERY BOX */
+  /* Panel 1 Frames — melebar ke samping (landscape) */
+  .frame-p1-left { top: 23% !important; left: 2vw !important; right: auto !important; width: 62vw !important; height: 21svh !important; }
+  .frame-p1-bottom-center { bottom: 12% !important; top: auto !important; left: 48vw !important; right: auto !important; width: 62vw !important; height: 23svh !important; }
+  .frame-p1-top-right { top: 14% !important; left: 102vw !important; right: auto !important; width: 64vw !important; height: 22svh !important; }
+
+  /* Panel 2 Frames — melebar ke samping & tondo bulat */
+  .frame-p2-mid-left { top: 33% !important; left: 2vw !important; right: auto !important; width: 62vw !important; height: 20svh !important; }
+  .frame-p2-tondo { bottom: 13% !important; top: auto !important; left: 44vw !important; right: auto !important; width: 44vw !important; height: 44vw !important; max-width: 185px !important; max-height: 185px !important; border-radius: 50% !important; }
+  .frame-p2-right { top: 22% !important; left: 104vw !important; right: auto !important; width: 64vw !important; height: 23svh !important; }
+
+  /* Panel 3 Frames — rapat & proporsional seperti Enigma */
+  .frame-p3-left { top: 19% !important; left: 2vw !important; right: auto !important; width: 45vw !important; height: 31svh !important; }
+  .frame-p3-bottom-center { bottom: 13% !important; top: auto !important; left: 46vw !important; right: auto !important; width: 62vw !important; height: 20svh !important; }
+  .frame-p3-right { top: 21% !important; left: 108vw !important; right: auto !important; width: 60vw !important; height: 31svh !important; }
+
+ /* 3. MYSTERY BOX — TANPA POTONGAN SAMPING TIRAI */
   #mystery-box .mystery-curtain-cover--top {
     top: 0 !important;
-    height: 50.6% !important;
+    height: 50% !important;
   }
 
   #mystery-box .mystery-curtain-cover--bottom {
-    top: 49.4% !important;
+    top: 50% !important;
     bottom: auto !important;
-    height: 50.6% !important;
+    height: 50% !important;
   }
 
   #mystery-box .mystery-curtain-image {
     left: -0.5% !important;
     width: 101% !important;
-    height: 100% !important;
-    object-fit: fill !important;
-  }
-
-  #mystery-box .mystery-zip-layer {
-    top: 50% !important;
-    height: 34px !important;
-    transform: translateY(-50%) !important;
+    height: 112% !important;
+    object-fit: cover !important;
   }
 
   #mystery-box .mystery-header-wrap {
-    bottom: clamp(46px, 9vh, 84px) !important;
+    top: auto !important;
+    bottom: clamp(88px, 14vh, 125px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
   }
 
   .mystery-mega-title {
-    font-size: clamp(2.85rem, 12.2vw, 4.1rem) !important;
-    transform: scaleY(1.22);
+    font-size: clamp(3.2rem, 13.8vw, 4.6rem) !important;
+    transform: scaleY(1.28) !important;
     letter-spacing: -0.03em !important;
-  }
-
-  .mystery-brush-title {
-    font-size: clamp(2.15rem, 9.2vw, 3.1rem) !important;
-    line-height: 0.88 !important;
+    line-height: 0.9 !important;
+    white-space: nowrap !important;
   }
 
   .pointing-hand-overlay {
     width: 96% !important;
-    left: 4% !important;
+    left: 3% !important;
     top: -10% !important;
   }
 
-  #mystery-box .mystery-copy-block {
-    top: 14% !important;
-    width: 84vw !important;
-    max-width: 84vw !important;
-    font-size: 0.92rem !important;
-    line-height: 1.24 !important;
+  #mystery-box .mystery-zip-layer {
+    left: 0 !important;
+    top: 50% !important;
+    width: 100% !important;
+    height: 48px !important;
+    transform: translateY(-50%) !important;
+    overflow: hidden !important;
   }
 
+  #mystery-box #mysteryHorizontalCover {
+    top: 0 !important;
+    left: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  #mystery-box #mysteryZipperPull {
+    top: 0 !important;
+    height: 100% !important;
+  }
+
+  #mystery-box .mystery-zip-layer > img,
+  #mystery-box #mysteryHorizontalCover img {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    left: 0 !important;
+    object-fit: fill !important;
+  }
+
+  #mystery-box .mystery-copy-block {
+  top: 48px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: 82vw !important;
+  max-width: 335px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif !important;
+  color: #f5f5f5 !important;
+  font-size: clamp(0.78rem, 3.25vw, 0.86rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.01em !important;
+}
+  #mystery-box .mystery-copy-block p {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 0.65em 0 !important;
+    text-align: left !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+
+  #mystery-box .mystery-copy-block p:nth-child(2) {
+    margin-bottom: 0.08em !important;
+  }
+
+  #mystery-box .mystery-copy-block p:last-child {
+    margin-bottom: 0 !important;
+  }
   /* 4. FOOTER MOBILE */
   #og-updates.og-footer-section {
     position: relative !important;
