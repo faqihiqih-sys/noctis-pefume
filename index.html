@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noctis - Decode Your Scent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Permanent+Marker&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=WindSong:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/src/css/style.css" />
+  <style>
+    /* =========================================================
+       IPHONE DOCK TRANSLUCENT DARK GLASS MENU BUTTON (O / X)
+       ========================================================= */
+    #menuToggleBtn.glassy-menu-btn {
+      position: relative !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 34px !important;
+      min-width: 34px !important;
+      height: 34px !important;
+      padding: 0 !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(18, 18, 22, 0.42) 48%,
+        rgba(10, 10, 14, 0.54) 100%
+      ) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+      overflow: hidden !important;
+      cursor: pointer !important;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: translateZ(0) scale(1);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.26s ease,
+        box-shadow 0.26s ease,
+        border-color 0.26s ease !important;
+    }
+
+    /* Subtle iOS Glass Top Rim Reflection */
+    #menuToggleBtn.glassy-menu-btn::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      border-radius: inherit !important;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        rgba(0, 0, 0, 0.08) 100%
+      ) !important;
+      pointer-events: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    /* Interactive Specular Sheen Following Cursor */
+    #menuToggleBtn.glassy-menu-btn::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      border-radius: inherit !important;
+      background: radial-gradient(
+        circle 28px at var(--gx, 50%) var(--gy, 25%),
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.06) 55%,
+        transparent 80%
+      ) !important;
+      opacity: 0;
+      pointer-events: none !important;
+      transform: none !important;
+      transition: opacity 0.24s ease !important;
+    }
+
+    #menuToggleBtn.glassy-menu-btn:hover {
+      transform: scale(1.04) !important;
+      border-color: rgba(255, 255, 255, 0.42) !important;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(24, 24, 28, 0.48) 50%,
+        rgba(12, 12, 16, 0.6) 100%
+      ) !important;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.44),
+        0 0 14px rgba(179, 107, 74, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+    }
+
+    #menuToggleBtn.glassy-menu-btn:hover::after {
+      opacity: 1;
+    }
+
+    #menuToggleBtn.glassy-menu-btn:active {
+      transform: scale(0.94) !important;
+      background: rgba(12, 12, 16, 0.62) !important;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1.5px 3px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* Larger White Geometric O / X SVG Icon Snug Inside Box */
+    #menuToggleBtn.glassy-menu-btn .glassy-icon-svg {
+      position: relative;
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+
+    #menuToggleBtn.glassy-menu-btn .icon-o,
+    #menuToggleBtn.glassy-menu-btn .icon-x {
+      transform-origin: 12px 12px;
+      transition:
+        opacity 0.24s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #menuToggleBtn.glassy-menu-btn .icon-o {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    #menuToggleBtn.glassy-menu-btn .icon-x {
+      opacity: 0;
+      transform: scale(0.55) rotate(-90deg);
+    }
+
+    #menuToggleBtn.glassy-menu-btn.is-close-state .icon-o {
+      opacity: 0;
+      transform: scale(0.55) rotate(90deg);
+    }
+
+    #menuToggleBtn.glassy-menu-btn.is-close-state .icon-x {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* Custom Logo on Bottom-Right Dock (Synced 3D Flip with Hero NOCTIS Logo) */
+    .cherub-help-btn .cherub-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 500px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .cherub-help-btn:hover .cherub-logo-wrap,
+    .cherub-help-btn[aria-expanded="true"] .cherub-logo-wrap {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(179, 107, 74, 0.55));
+    }
+
+    .cherub-help-btn .cherub-custom-logo {
+      width: auto;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      will-change: transform;
+    }
+
+    /* Enigma-Style Floating Info Popover */
+    .site-info-popover {
+      position: fixed;
+      right: 28px;
+      bottom: 84px;
+      z-index: 1200;
+      width: min(340px, calc(100vw - 36px));
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(18, 17, 22, 0.56) 50%,
+        rgba(10, 10, 14, 0.68) 100%
+      );
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(179, 107, 74, 0.16),
+        inset 0 1px 0.8px rgba(255, 255, 255, 0.32);
+      color: #faf4eb;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+      pointer-events: none;
+    }
+
+    .site-info-popover.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .site-info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .site-info-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #b36b4a;
+    }
+
+    .site-info-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: rgba(250, 244, 235, 0.72);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 7px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .site-info-close:hover {
+      color: #faf4eb;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .site-info-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #faf4eb;
+      margin: 0 0 6px;
+    }
+
+    .site-info-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(250, 244, 235, 0.8);
+      margin: 0;
+    }
+
+    .site-info-text strong {
+      color: #faf4eb;
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       NOCTIS VAULT — ROUNDED GLASS POPOVERS (NO FULL-SCREEN BLUR)
+       ========================================================= */
+    .vault-glass-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2790;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .vault-glass-backdrop.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .vault-account-toast,
+    .vault-cart-toast {
+      position: fixed;
+      top: var(--toast-top, 64px);
+      left: var(--toast-left, 50%);
+      z-index: 2800;
+      width: min(338px, calc(100vw - 24px));
+      padding: 15px 17px 16px;
+      border-radius: 22px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(20, 19, 25, 0.52) 48%,
+        rgba(11, 11, 16, 0.64) 100%
+      );
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(214, 133, 92, 0.15),
+        inset 0 1px 0.8px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.07);
+      color: #faf4eb;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(var(--toast-shift-x, 0px), -8px) scale(0.96);
+      transition:
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.24s ease;
+      pointer-events: none;
+    }
+
+    .vault-account-toast::before,
+    .vault-cart-toast::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .vault-account-toast::after,
+    .vault-cart-toast::after {
+      content: "";
+      position: absolute;
+      top: -28px;
+      left: calc(var(--toast-arrow-left, 50%) - 54px);
+      width: 108px;
+      height: 68px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(214, 133, 92, 0.32), rgba(242, 196, 155, 0.08) 58%, transparent 78%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .vault-account-toast.is-visible,
+    .vault-cart-toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(var(--toast-shift-x, 0px), 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .vault-account-toast.is-shake,
+    .vault-cart-toast.is-shake {
+      animation: vaultToastShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes vaultToastShake {
+      0%, 100% { transform: translate(var(--toast-shift-x, 0px), 0); }
+      22% { transform: translate(calc(var(--toast-shift-x, 0px) - 5px), 0); }
+      45% { transform: translate(calc(var(--toast-shift-x, 0px) + 4px), 0); }
+      70% { transform: translate(calc(var(--toast-shift-x, 0px) - 2px), 0); }
+    }
+
+    .vault-toast-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 7px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .vault-toast-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #d6855c;
+    }
+
+    .vault-toast-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d6855c;
+      box-shadow: 0 0 8px #d6855c;
+      animation: vaultDotPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes vaultDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .vault-toast-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: rgba(250, 244, 235, 0.78);
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 7px;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .vault-toast-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      transform: scale(1.06);
+    }
+
+    .vault-toast-title {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      color: #faf4eb;
+      margin: 0 0 6px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+    }
+
+    .vault-toast-desc {
+      position: relative;
+      z-index: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      line-height: 1.48;
+      color: rgba(250, 244, 235, 0.84);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      margin: 0;
+    }
+
+    .vault-cart-actions {
+      position: relative;
+      z-index: 1;
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vault-cart-cta {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(214, 133, 92, 0.72);
+      border-radius: 999px;
+      color: #faf4eb;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease;
+    }
+
+    .vault-cart-cta:hover {
+      background: #d6855c;
+      color: #08080a;
+      transform: translateY(-1px);
+    }
+
+    .vault-cart-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f2c49b;
+      text-decoration: none;
+    }
+
+    .vault-cart-link:hover {
+      color: #ffffff;
+    }
+
+    .vault-toast-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 1.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b36b4a, #f2c49b);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .vault-account-toast.is-visible .vault-toast-bar,
+    .vault-cart-toast.is-visible .vault-toast-bar {
+      animation: vaultProgressDrain 4s linear forwards;
+    }
+
+    @keyframes vaultProgressDrain {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* =========================================================
+       WHITE OUTLINE SOCIAL LINE ICONS (FOOTER & MENU)
+       ========================================================= */
+    .social-line-icon {
+      width: 17px;
+      height: 17px;
+      display: block;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        stroke 0.24s ease,
+        filter 0.24s ease;
+    }
+
+    .enigma-footer .footer-col-socials a,
+    .full-menu-socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .enigma-footer .footer-col-socials a:hover .social-line-icon,
+    .full-menu-socials a:hover .social-line-icon {
+      transform: translateY(-2px) scale(1.08);
+      stroke: #ffffff;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    }
+
+    /* =========================================================
+       FOOTER DOCUMENT CARD — MATCHED ROUNDED GLASS (NOT FULLSCREEN)
+       ========================================================= */
+    #footerDocModal.footer-doc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.24s ease;
+    }
+
+    #footerDocModal.footer-doc-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #footerDocModal.footer-doc-modal.is-closed {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    #footerDocModal .footer-doc-backdrop {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      z-index: 1;
+    }
+
+    .footer-doc-card {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      width: 100%;
+      overflow: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 20px 22px 22px;
+      border-radius: 24px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(20, 19, 25, 0.56) 48%,
+        rgba(11, 11, 16, 0.68) 100%
+      );
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.48),
+        0 0 28px rgba(214, 133, 92, 0.16),
+        inset 0 1px 0.8px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.07);
+      color: #faf4eb;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      transition:
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-doc-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .footer-doc-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .footer-doc-card::after {
+      content: "";
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      width: 140px;
+      height: 76px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(214, 133, 92, 0.30), rgba(242, 196, 155, 0.08) 58%, transparent 78%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    #footerDocModal.footer-doc-modal.is-open .footer-doc-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #footerDocModal.footer-doc-modal.is-shake .footer-doc-card {
+      animation: footerDocShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes footerDocShake {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      22% { transform: translateY(0) translateX(-5px) scale(1); }
+      45% { transform: translateY(0) translateX(4px) scale(1); }
+      70% { transform: translateY(0) translateX(-2px) scale(1); }
+    }
+
+    .footer-doc-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-doc-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #d6855c;
+    }
+
+    .footer-doc-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d6855c;
+      box-shadow: 0 0 10px #d6855c;
+      animation: vaultDotPulse 1.2s ease-in-out infinite;
+    }
+
+    .footer-doc-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: rgba(250, 244, 235, 0.78);
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 7px;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-doc-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      transform: scale(1.06);
+    }
+
+    .footer-doc-heading {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      line-height: 1.04;
+      color: #faf4eb;
+      margin: 0 0 14px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+    }
+
+    .footer-doc-body {
+      position: relative;
+      z-index: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      line-height: 1.54;
+      color: rgba(250, 244, 235, 0.84);
+      overflow: hidden;
+    }
+
+    .footer-doc-body p {
+      margin: 0 0 8px;
+    }
+
+    .footer-doc-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* FAQ: Compact Editorial Index */
+    .faq-item-row {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .faq-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #faf4eb;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.15;
+      text-align: left;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .faq-q-btn:hover {
+      transform: translateX(6px);
+      color: #f2c49b;
+    }
+
+    .faq-q-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .faq-q-idx {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: #d6855c;
+      flex-shrink: 0;
+    }
+
+    .faq-q-toggle {
+      font-family: 'Space Mono', monospace;
+      color: #d6855c;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .faq-a-panel {
+      display: none;
+      padding: 6px 0 2px 24px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: rgba(250, 244, 235, 0.76);
+    }
+
+    .faq-item-row.is-open .faq-a-panel {
+      display: block;
+    }
+
+    /* T&C: Charter Monolith Rows */
+    .tc-clause-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tc-clause-box {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tc-clause-box:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tc-clause-code {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      color: #d6855c;
+      line-height: 1.2;
+    }
+
+    .tc-clause-title {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 244, 235, 0.58);
+      margin-bottom: 2px;
+    }
+
+    /* Shipping: Orbital Thread */
+    .ship-step-list {
+      list-style: none;
+      margin: 0;
+      padding: 2px 0;
+      counter-reset: shipstep;
+    }
+
+    .ship-step-item {
+      counter-increment: shipstep;
+      position: relative;
+      padding-left: 32px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ship-step-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ship-step-item::before {
+      content: "0" counter(shipstep);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: #d6855c;
+    }
+
+    .ship-step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 400;
+      color: #faf4eb;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Privacy & Cookies: Inline Floating Switch */
+    .policy-statement {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      line-height: 1.32;
+      color: #faf4eb;
+      margin-bottom: 8px;
+    }
+
+    .policy-sub {
+      font-size: 12.2px;
+      line-height: 1.52;
+      color: rgba(250, 244, 235, 0.76);
+    }
+
+    .policy-toggle-bar {
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .policy-state-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: #f2c49b;
+    }
+
+    .policy-action-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(214, 133, 92, 0.72);
+      border-radius: 999px;
+      color: #faf4eb;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease;
+    }
+
+    .policy-action-btn:hover {
+      background: #d6855c;
+      color: #08080a;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      #menuToggleBtn.glassy-menu-btn {
+        width: 31px !important;
+        min-width: 31px !important;
+        height: 31px !important;
+        border-radius: 9px !important;
+      }
+
+      #menuToggleBtn.glassy-menu-btn .glassy-icon-svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .cherub-help-btn .cherub-custom-logo {
+        height: 24px;
+      }
+
+      .site-info-popover {
+        right: 18px;
+        bottom: 74px;
+        padding: 15px 16px;
+        border-radius: 18px;
+      }
+
+      .vault-account-toast,
+      .vault-cart-toast {
+        border-radius: 18px;
+        padding: 13px 14px 14px;
+      }
+
+      .vault-toast-title {
+        font-size: 19px;
+      }
+
+      .social-line-icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .footer-doc-card {
+        border-radius: 20px;
+        padding: 16px 16px 18px;
+      }
+
+      .footer-doc-heading {
+        font-size: 26px;
+      }
+
+      .faq-q-btn {
+        font-size: 17.5px;
+      }
+
+      .faq-a-panel {
+        padding-left: 18px;
+        font-size: 11.8px;
+      }
+
+      .tc-clause-box {
+        grid-template-columns: 38px 1fr;
+        gap: 10px;
+      }
+
+      .policy-statement {
+        font-size: 18px;
+      }
+
+      .policy-toggle-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Thin Circular Ring Cursor -->
+  <div class="custom-cursor" id="customCursor">
+    <span id="cursorLabel"></span>
+  </div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-backdrop-blur" id="preloaderBlurLayer"></div>
+    <div class="preloader-content" id="preloaderTextLayer">
+      <div class="top-emblem">NOCTIS</div>
+      <div class="preloader-center">
+        <h2 class="serif-display">DECODING<br />YOUR SCENT</h2>
+        <div class="preloader-percent" id="preloaderPercent">0%</div>
+      </div>
+      <div class="preloader-spacer"></div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Controls -->
+  <div class="floating-dock">
+    <button id="soundToggle" class="sound-btn">
+      <span class="sound-bars"><i></i><i></i><i></i></span>
+      <span id="soundText">SOUND OFF</span>
+    </button>
+
+    <button id="menuToggleBtn" class="hamburger-btn glassy-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="fullMenuOverlay">
+      <svg class="glassy-icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle class="icon-o" cx="12" cy="12" r="8.2" stroke="#ffffff" stroke-width="2.1" />
+        <g class="icon-x" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+          <line x1="5.8" y1="5.8" x2="18.2" y2="18.2" />
+          <line x1="18.2" y1="5.8" x2="5.8" y2="18.2" />
+        </g>
+      </svg>
+    </button>
+
+    <button id="siteInfoBtn" class="cherub-help-btn" type="button" title="About This Demo" aria-label="About This Website" aria-expanded="false" aria-controls="siteInfoPopover">
+      <span class="cherub-logo-wrap">
+        <img id="dockCustomLogo" src="./src/assets/images/noctis-mark-light.png" alt="NOCTIS Logo" class="cherub-custom-logo" />
+      </span>
+    </button>
+  </div>
+
+  <!-- Floating Enigma-Style Site Info Popover -->
+  <aside id="siteInfoPopover" class="site-info-popover" role="dialog" aria-label="Tentang Website Demo" aria-hidden="true">
+    <div class="site-info-top">
+      <span class="site-info-tag">NOCTIS // DEMO SHOWCASE</span>
+      <button type="button" id="closeSiteInfoBtn" class="site-info-close" aria-label="Tutup">✕</button>
+    </div>
+    <h3 class="site-info-title">Interactive Web &amp; UI Concept</h3>
+    <p class="site-info-text">
+      Website demo ini dirancang dan dikembangkan oleh <strong>Achmad Faqihuddin (FQH Studio)</strong> sebagai contoh visual, animasi, dan pengalaman antarmuka web modern untuk promosi jasa pembuatan website.
+    </p>
+  </aside>
+
+  <!-- Shared Click-Away Layer for Account & Cart Popovers (No Page Blur) -->
+  <div id="vaultGlassBackdrop" class="vault-glass-backdrop" aria-hidden="true"></div>
+
+  <!-- Vault Account Not Found Popover (Positioned Directly Below MY ACCOUNT Link) -->
+  <div id="vaultAccountToast" class="vault-account-toast" role="status" aria-live="polite" aria-hidden="true">
+    <div class="vault-toast-head">
+      <span class="vault-toast-code">
+        <i class="vault-toast-dot" aria-hidden="true"></i>
+        <span id="vaultToastCode">ERROR 404 // VAULT LOCKED</span>
+      </span>
+      <button type="button" id="closeVaultToastBtn" class="vault-toast-close" aria-label="Tutup">✕</button>
+    </div>
+    <h4 class="vault-toast-title" id="vaultToastTitle">INITIATE NOT FOUND</h4>
+    <p class="vault-toast-desc">
+      Akun tidak ditemukan di arsip NOCTIS. Akses hanya terbuka bagi pemilik undangan Inner Circle.
+    </p>
+    <div class="vault-toast-bar" aria-hidden="true"></div>
+  </div>
+
+  <!-- Vault Cart Showcase Popover (Positioned Directly Below Clicked Cart Trigger) -->
+  <div id="vaultCartToast" class="vault-cart-toast" role="status" aria-live="polite" aria-hidden="true">
+    <div class="vault-toast-head">
+      <span class="vault-toast-code">
+        <i class="vault-toast-dot" aria-hidden="true"></i>
+        <span>DEMO // VAULT ARCHIVE</span>
+      </span>
+      <button type="button" id="closeVaultCartBtn" class="vault-toast-close" aria-label="Tutup">✕</button>
+    </div>
+    <h4 class="vault-toast-title" id="vaultCartTitle">VAULT CART SHOWCASE</h4>
+    <p class="vault-toast-desc">
+      Keranjang belanja tidak diaktifkan pada demo UI ini. Gunakan Scent Decoder untuk meracik formula atau jelajahi lot lelang aktif.
+    </p>
+    <div class="vault-cart-actions">
+      <button type="button" class="vault-cart-cta" id="vaultCartDecoderBtn">Decode Scent</button>
+      <a href="#auctions" class="vault-cart-link" id="vaultCartAuctionsLink">See Auctions →</a>
+    </div>
+    <div class="vault-toast-bar" aria-hidden="true"></div>
+  </div>
+
+  <!-- Full-Screen Cloud Menu Overlay -->
+  <div id="fullMenuOverlay" class="full-menu-overlay" aria-hidden="true">
+    <div
+      class="cloud-scene cloud-scene--menu"
+      data-cloud-scene="menu"
+      aria-hidden="true">
+    </div>
+
+    <div class="full-menu-inner">
+      <!-- Header Khusus di Dalam Menu -->
+      <div class="menu-header-nav">
+        <div class="nav-tier-logo">
+          <a href="#" class="nav-logo menu-brand-logo" id="menuBrandFlipLogo" data-text="NOCTIS">NOCTIS</a>
+        </div>
+
+        <div class="nav-tier-links">
+          <a href="#account" class="nav-account-link js-account-trigger">MY ACCOUNT</a>
+          <button type="button" class="nav-cart-btn menu-cart-trigger" aria-label="Vault cart">
+            Cart <span class="cart-count menu-cart-count">0</span>
+          </button>
+          <a href="#auctions" class="nav-wishlist-link">Wishlist</a>
+        </div>
+      </div>
+
+      <!-- 6 Link Tengah + Tombol Close -->
+      <div class="menu-center-stack">
+        <nav class="full-menu-links">
+          <a href="#mystery-box" class="menu-big-link">MYSTERY BOXES</a>
+          <a href="#top-extraits" class="menu-big-link">EXTRAITS</a>
+          <a href="#auctions" class="menu-big-link">AUCTIONS</a>
+          <a href="#find-it" class="menu-big-link">FIND IT FOR ME</a>
+          <a href="#reborn" class="menu-big-link">REBORN</a>
+          <a href="#og-updates" class="menu-big-link">JOURNAL</a>
+        </nav>
+
+        <button type="button" id="menuCloseBtn" class="menu-close-x" aria-label="Close Menu">
+          ✕
+        </button>
+      </div>
+
+      <!-- Sosmed Pojok Kanan Bawah -->
+      <div class="full-menu-socials">
+        <a href="https://www.instagram.com/neoxs_creative/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="0.9" />
+          </svg>
+        </a>
+        <a href="#" aria-label="TikTok" title="TikTok">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 4v10.2a3.8 3.8 0 1 1-3.8-3.8" />
+            <path d="M14 4c1.1 2.2 2.9 3.5 5 3.8" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Discord" title="Discord">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.5 7.2A12.5 12.5 0 0 1 12 6.2c1.6 0 3.1.3 4.5 1 1.6 1.2 2.7 3.2 3.2 5.6.3 1.4.3 2.8.1 4.1-1.3 1-2.8 1.7-4.4 2.1l-.9-1.5" />
+            <path d="M4.2 16.9c-.2-1.3-.2-2.7.1-4.1.5-2.4 1.6-4.4 3.2-5.6" />
+            <path d="M8.7 19l.9-1.5c1.6.4 3.2.4 4.8 0" />
+            <circle cx="9.6" cy="13.2" r="1" />
+            <circle cx="14.4" cy="13.2" r="1" />
+          </svg>
+        </a>
+        <a href="https://wa.me/6285930411943" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" />
+            <path d="M9.1 8.8c.2-.4.4-.4.7-.4h.6c.2 0 .5.1.6.4l.8 1.9c.1.2.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.3.6.9 1.3 1.6 1.8.6.5 1.2.7 1.5.8.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.7-.1l1.8.8c.2.1.4.3.4.6 0 .4-.1 1-.5 1.4-.4.4-1 .7-1.6.7-.9 0-2-.3-3.5-1.2-1.5-.9-2.7-2.2-3.4-3.6-.6-1.2-.6-2.2-.3-3 .2-.5.5-.8.7-1z" />
+          </svg>
+        </a>
+        <a href="https://fastwork.id/user/fqh.qih" target="_blank" rel="noopener noreferrer" aria-label="Fastwork" title="Fastwork">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 19V5h12" />
+            <path d="M6 12h9" />
+            <circle cx="18" cy="17.5" r="2.2" />
+          </svg>
+        </a>
+        <a href="https://github.com/faqihiqih-sys" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/achmad-faqihuddin-117336386/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+            <path d="M8 10.5v6" />
+            <circle cx="8" cy="7.8" r="0.8" />
+            <path d="M12 16.5v-3.5a2.5 2.5 0 0 1 5 0v3.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01. HERO SECTION -->
+    <section class="hero-section" id="heroSection">
+      <!-- Mobile Hero Orbital Curves -->
+      <svg class="hero-orbit-svg-mobile" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
+        <path d="M 0 135 A 216 225 0 0 1 390 135" stroke="rgba(255, 245, 235, 0.11)" stroke-width="1" />
+        <path d="M 0 28 A 198 122 0 0 0 390 28" stroke="rgba(255, 245, 235, 0.11)" stroke-width="1" />
+        <path d="M 0 54 A 202 132 0 0 0 390 54" stroke="rgba(255, 245, 235, 0.11)" stroke-width="1" />
+      </svg>
+
+      <div class="hero-ambient-glow"></div>
+
+      <!-- NAVBAR KHUSUS HERO -->
+      <header class="top-nav">
+        <div class="nav-tier-logo">
+          <a href="#" class="nav-logo" id="brandFlipLogo" data-text="NOCTIS">NOCTIS</a>
+        </div>
+
+        <div class="nav-tier-links">
+          <a href="#account" class="nav-account-link js-account-trigger">MY ACCOUNT</a>
+          <button id="cartTrigger" class="nav-cart-btn" type="button" aria-label="Vault cart, 0 items">
+            Cart <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+          </button>
+          <a href="#auctions" class="nav-wishlist-link">Wishlist</a>
+        </div>
+      </header>
+
+      <!-- Center Orbit Circle + Symmetrical Side Curves -->
+      <svg class="hero-orbit-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <circle cx="720" cy="495" r="432" stroke="rgba(255, 245, 235, 0.14)" stroke-width="1"/>
+        <path d="M190 -20 Q435 450 285 920" stroke="rgba(255, 245, 235, 0.13)" stroke-width="1"/>
+        <path d="M1250 -20 Q1005 450 1155 920" stroke="rgba(255, 245, 235, 0.13)" stroke-width="1"/>
+      </svg>
+
+      <!-- REALISTIC CUMULUS CLOUD BACKGROUND -->
+      <div
+        id="heroCloudScene"
+        class="cloud-scene cloud-scene--hero"
+        data-cloud-scene="hero"
+        aria-hidden="true">
+      </div>
+
+      <div class="hero-vignette"></div>
+
+      <div class="hero-center-content">
+        <div class="hero-title-stage" id="heroTitleStage">
+          <h1 class="hero-title" id="heroTitle">
+            <span class="scramble-hero" data-text="DECODE">DECODE</span><br />
+            <span class="scramble-hero" data-text="YOUR SCENT">YOUR SCENT</span>
+          </h1>
+
+          <!-- Custom Styled Lettering + Celestial Stars on Hover -->
+          <div class="hero-brush-overlay" aria-hidden="true">
+            <svg class="lettering-star star-1" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C12.4 7.4 16.6 11.6 24 12C16.6 12.4 12.4 16.6 12 24C11.6 16.6 7.4 12.4 0 12C7.4 11.6 11.6 7.4 12 0Z"/>
+            </svg>
+            <svg class="lettering-star star-2" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C12.4 7.4 16.6 11.6 24 12C16.6 12.4 12.4 16.6 12 24C11.6 16.6 7.4 12.4 0 12C7.4 11.6 11.6 7.4 12 0Z"/>
+            </svg>
+            <svg class="lettering-star star-3" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C12.4 7.4 16.6 11.6 24 12C16.6 12.4 12.4 16.6 12 24C11.6 16.6 7.4 12.4 0 12C7.4 11.6 11.6 7.4 12 0Z"/>
+            </svg>
+            <svg class="lettering-star star-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C12.4 7.4 16.6 11.6 24 12C16.6 12.4 12.4 16.6 12 24C11.6 16.6 7.4 12.4 0 12C7.4 11.6 11.6 7.4 12 0Z"/>
+            </svg>
+
+            <span class="ltr-line">
+              <span class="ltr-cap">D</span><span class="ltr-up">e</span>c<span class="ltr-alt">o</span><span class="ltr-down">d</span>e
+            </span>
+
+            <span class="ltr-line ltr-line-bottom">
+              <span class="ltr-cap">Y</span><span class="ltr-alt">o</span><span class="ltr-up">u</span>r&nbsp;<span class="ltr-cap">S</span>c<span class="ltr-up">e</span>n<span class="ltr-alt">t</span>
+            </span>
+
+            <svg class="brush-underline-svg" viewBox="0 0 360 28" fill="none">
+              <path d="M18 19 C115 11, 245 8, 344 12 C265 16, 155 21, 95 24" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="hero-tagline">CREATED FROM STUNNERS, FOR STUNNERS.</p>
+
+        <button class="oval-btn open-decoder">
+          <span>FORGE YOURS</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 02. HORIZONTAL SCROLL MANIFESTO GALLERY -->
+    <section id="manifesto-horizontal" class="horizontal-section">
+      <div class="horizontal-track" id="horizontalTrack">
+        <svg class="horizontal-orbit-svg" viewBox="0 0 4320 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <line x1="70" y1="450" x2="410" y2="450" stroke="rgba(250, 244, 235, 0.22)" stroke-width="1" />
+          <line x1="1010" y1="450" x2="1429" y2="450" stroke="rgba(250, 244, 235, 0.22)" stroke-width="1" />
+          <circle cx="1440" cy="450" r="11" stroke="rgba(250, 244, 235, 0.34)" stroke-width="1" />
+          <line x1="1451" y1="450" x2="1960" y2="450" stroke="rgba(250, 244, 235, 0.22)" stroke-width="1" />
+          <line x1="2580" y1="450" x2="2869" y2="450" stroke="rgba(250, 244, 235, 0.22)" stroke-width="1" />
+          <circle cx="2880" cy="450" r="11" stroke="rgba(250, 244, 235, 0.34)" stroke-width="1" />
+          <line x1="2891" y1="450" x2="3280" y2="450" stroke="rgba(250, 244, 235, 0.22)" stroke-width="1" />
+          <line x1="3950" y1="450" x2="4250" y2="450" stroke="rgba(250, 244, 235, 0.22)" stroke-width="1" />
+
+          <path d="M260 -20 C360 360, 560 660, 1080 920" stroke="rgba(250, 244, 235, 0.16)" stroke-width="1" />
+          <path d="M980 -20 C760 240, 560 440, 1210 920" stroke="rgba(250, 244, 235, 0.16)" stroke-width="1" />
+
+          <path d="M2060 -20 C1660 240, 1690 680, 2190 920" stroke="rgba(250, 244, 235, 0.16)" stroke-width="1" />
+          <path d="M2560 -20 C2290 290, 2240 590, 2760 920" stroke="rgba(250, 244, 235, 0.16)" stroke-width="1" />
+
+          <circle cx="3580" cy="445" r="445" stroke="rgba(250, 244, 235, 0.17)" stroke-width="1" />
+        </svg>
+
+        <!-- Lanjutan lengkungan lingkaran dalam Hero agar menyatu mulus -->
+        <svg class="manifesto-hero-bridge-svg" id="manifestoHeroBridgeSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+          <circle id="manifestoHeroBridgeCircle" cx="720" cy="-405" r="432" stroke="rgba(255, 245, 235, 0.14)" stroke-width="1" />
+        </svg>
+
+        <!-- PANEL 1: MINI MANIFESTO -->
+        <div class="h-panel">
+          <div class="manifesto-collage panel-1">
+            <div class="collage-quote">
+              This isn't perfumery — it's initiation.<br />
+              “we don't revive fragrance. we resurrect icons.”
+            </div>
+
+            <a href="#top-extraits" class="art-frame frame-p1-left manifesto-art-link" id="artFrame1" data-extrait-idx="0" data-cursor="VIEW" aria-label="Apollo & Royal Oud Extrait"></a>
+            <a href="#top-extraits" class="art-frame frame-p1-top-right manifesto-art-link" id="artFrame2" data-extrait-idx="1" data-cursor="VIEW" aria-label="Eros & Ambergris Reserve"></a>
+            <a href="#mystery-box" class="art-frame frame-p1-bottom-center manifesto-art-link" id="artFrame3" data-cursor="UNSEAL" aria-label="Priestess of Crimson Myrrh"></a>
+
+            <h2 class="collage-mega-title p1-title">MINI MANIFESTO</h2>
+
+            <button type="button" class="oval-btn p1-btn open-decoder" data-cursor="ENTER">
+              <span>MEET THE CULT</span>
+            </button>
+
+            <p class="collage-side-note">
+              NOCTIS is an olfactory cult that guards the flame of raw perfumery.
+            </p>
+          </div>
+        </div>
+
+        <!-- PANEL 2: HONOR THE GRIND -->
+        <div class="h-panel">
+          <div class="manifesto-collage panel-2">
+            <p class="collage-top-copy">
+              Plugged in with master distillers worldwide who don't believe in gatekeeping, and collectors whose vaults tell stories worth a fortune.
+            </p>
+
+            <a href="#top-extraits" class="art-frame frame-p2-mid-left manifesto-art-link" id="artFrame4" data-extrait-idx="2" data-cursor="VIEW" aria-label="Olympus Sunlit White Extrait"></a>
+            <a href="#find-it" class="art-frame frame-p2-tondo manifesto-art-link" id="artFrame5" data-cursor="HUNT" aria-label="Greek Meander Obsidian Tondo"></a>
+            <a href="#reborn" class="art-frame frame-p2-right manifesto-art-link" id="artFrame6" data-cursor="READ" aria-label="Master Alchemists Vault"></a>
+
+            <h2 class="collage-mega-title p2-title">HONOR THE GRIND</h2>
+
+            <button type="button" class="oval-btn p2-btn open-decoder" data-cursor="JOIN">
+              <span>JOIN THE CIRCLE</span>
+            </button>
+
+            <p class="collage-bottom-copy">
+              This is for the ones who understand the craft — the “from raw resin to liquid gold” energy.<br /><br />
+              For those who built their signature from late-night macerations. Here, rarity isn't flex — it's philosophy.
+            </p>
+          </div>
+        </div>
+
+        <!-- PANEL 3: RARITY IS PHILOSOPHY -->
+        <div class="h-panel">
+          <div class="manifesto-collage panel-3">
+            <p class="collage-top-center-copy">
+              Limited drops of curated extrait mystery boxes, live auctions and master perfumers' customs — all in one place.
+            </p>
+
+            <a href="#top-extraits" class="art-frame frame-p3-left manifesto-art-link" id="artFrame7" data-extrait-idx="3" data-cursor="VIEW" aria-label="Nymph of Aegean Iris"></a>
+            <a href="#top-extraits" class="art-frame frame-p3-bottom-center manifesto-art-link" id="artFrame8" data-extrait-idx="4" data-cursor="VIEW" aria-label="Bespoke Maceration Edition"></a>
+            <a href="#auctions" class="art-frame frame-p3-right manifesto-art-link" id="artFrame9" data-cursor="BID" aria-label="Dionysus & Bacchus Reserve"></a>
+
+            <h2 class="collage-mega-title panel-3-title p3-title">RARITY IS PHILOSOPHY</h2>
+
+            <a href="#auctions" class="oval-btn p3-btn manifesto-art-link" data-cursor="DROPS">
+              <span>SEE THE DROPS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. MYSTERY BOX -->
+    <section id="mystery-box" class="mystery-section">
+      <div class="mystery-sticky-stage" id="mysteryStickyStage">
+        <div class="mystery-zipper-assembly" id="mysteryZipperAssembly">
+          <div class="mystery-unzip-viewport" id="mysteryUnzipViewport">
+            <div class="mystery-fresco-inner" id="mysteryFrescoInner">
+              <div class="creation-artwork-layer" id="creationArtwork"></div>
+
+              <button
+  type="button"
+  class="oval-btn mystery-inner-btn open-decoder"
+  id="mysteryInnerBtn"
+>
+  <span>Join the Circle</span>
+</button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mystery-curtain-cover mystery-curtain-cover--top"
+          id="mysteryCurtainTop"
+        >
+          <div class="mystery-grain-backdrop" aria-hidden="true"></div>
+
+          <img
+            src="https://www.enigmascult.com/wp-content/themes/enigma-cult/assets/img/mystery-curtain-top.svg"
+            class="mystery-curtain-image mystery-curtain-image--top"
+            alt=""
+          />
+
+          <div class="mystery-header-wrap" id="mysteryHeaderWrap">
+            <div class="mystery-title-stage">
+              <h2 class="mystery-mega-title" id="mysteryTitleEl">
+                MYSTERY B<span class="mystery-o-target">O<span
+                  class="pointing-hand-overlay"
+                  id="pointingHandAsset"
+                  aria-hidden="true"
+                ></span></span>X
+              </h2>
+
+              <div class="mystery-brush-title" aria-hidden="true">
+                MYSTERY BOX
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mystery-curtain-cover mystery-curtain-cover--bottom"
+          id="mysteryCurtainBottom"
+        >
+          <img
+            src="https://www.enigmascult.com/wp-content/themes/enigma-cult/assets/img/mystery-curtain-bottom.svg"
+            class="mystery-curtain-image mystery-curtain-image--bottom"
+            alt=""
+          />
+
+          <div class="mystery-copy-block" id="mysteryCopyBlock">
+            <p>
+              Every box is a coded drop from the inner circle, tailored by our master noses for those who don't chase hype, they create it.
+            </p>
+            <p>
+              Each flacon hits different — curated, elevated, algorithm-defying — built to make the room stare twice.
+            </p>
+            <p>
+              Welcome to the cult of scent where the bold get blessed and the ordinary stay locked out.
+            </p>
+          </div>
+        </div>
+
+        <div class="mystery-zip-layer" id="mysteryZipLayer" aria-hidden="true">
+          <img
+            src="https://www.enigmascult.com/wp-content/themes/enigma-cult/assets/img/mystery-zip.svg"
+            class="mystery-zip-chain"
+            id="mysteryHorizontalCover"
+            alt=""
+          />
+
+          <img
+            src="https://www.enigmascult.com/wp-content/themes/enigma-cult/assets/img/mystery-zip.svg"
+            class="mystery-zip-slider"
+            id="mysteryZipperPull"
+            alt=""
+          />
+        </div>
+      </div>
+
+      <div class="mystery-bottom-seam" aria-hidden="true"></div>
+    </section>
+
+    <!-- 04. FIND IT AT MY PRICE -->
+    <section id="find-it" class="find-section">
+      <div class="find-gold-glow"></div>
+
+      <div class="find-container">
+        <div class="find-title-wrap">
+          <img
+            class="cherub-bow-asset"
+            src="./src/assets/images/cupid-noctis.png"
+            alt="Cupid drawing a bow"
+          />
+
+          <h2 class="mega-serif-heading find-mega-title">
+            FIND IT AT<br />
+            MY PRICE
+          </h2>
+        </div>
+
+        <form id="huntForm" class="enigma-line-form">
+          <input
+            type="text"
+            id="huntInput"
+            placeholder="Vintage Guerlain, Discontinued Oud, Target €..."
+            required
+          />
+          <button type="submit" aria-label="Search Vault" data-cursor="HUNT">→</button>
+        </form>
+        <p id="huntFeedback" class="gold-feedback"></p>
+
+        <div class="find-sub-statements">
+          <p>You Set The Price.</p>
+          <p>We Hunt The Icon.</p>
+          <p>No Raffles. No Ls. Just Results.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05–07. NOCTIS REACT SECTIONS -->
+    <div id="noctis-react-sections"></div>
+
+    <!-- 08. UPDATES FOR THE OG'S & FOOTER -->
+    <section id="og-updates" class="og-footer-section">
+      <div
+        id="footerCloudScene"
+        class="cloud-scene cloud-scene--footer"
+        data-cloud-scene="footer"
+        aria-hidden="true">
+      </div>
+
+      <div class="og-top-block">
+        <h3 class="og-heading">UPDATES FOR THE OG'S</h3>
+        <form id="ogForm" class="og-underline-form">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit" class="oval-btn">
+            <span>SIGN UP TO THE OG LIST</span>
+          </button>
+        </form>
+        <p id="ogFeedback" class="gold-feedback"></p>
+      </div>
+
+      <footer class="enigma-footer">
+        <div class="footer-col-links">
+          <a href="#footer-faq" class="js-footer-doc" data-doc="faq">FAQ</a>
+          <a href="#footer-tc" class="js-footer-doc" data-doc="tc">T&amp;C</a>
+          <a href="#footer-shipping" class="js-footer-doc" data-doc="shipping">Shipping &amp; Returns</a>
+          <a href="#footer-privacy" class="js-footer-doc" data-doc="privacy">Privacy Policy</a>
+          <a href="#footer-cookies" class="js-footer-doc" data-doc="cookies">Cookie Policy</a>
+        </div>
+
+        <div class="footer-center-copyright">
+          <h2>©NOCTIS 2026 ALL RIGHTS RESERVED</h2>
+          <p class="footer-vault">
+            NOCTIS Vault Encryption · <a href="#footer-privacy" class="js-footer-doc" data-doc="privacy">Privacy Policy</a> and <a href="#footer-tc" class="js-footer-doc" data-doc="tc">Terms &amp; Conditions</a> apply.
+          </p>
+          <p class="footer-credit">Created by <span>FQH Studio</span></p>
+        </div>
+
+        <div class="footer-col-socials">
+          <a href="https://www.instagram.com/neoxs_creative/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.3" cy="6.7" r="0.9" />
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok" title="TikTok">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4v10.2a3.8 3.8 0 1 1-3.8-3.8" />
+              <path d="M14 4c1.1 2.2 2.9 3.5 5 3.8" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Discord" title="Discord">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.5 7.2A12.5 12.5 0 0 1 12 6.2c1.6 0 3.1.3 4.5 1 1.6 1.2 2.7 3.2 3.2 5.6.3 1.4.3 2.8.1 4.1-1.3 1-2.8 1.7-4.4 2.1l-.9-1.5" />
+              <path d="M4.2 16.9c-.2-1.3-.2-2.7.1-4.1.5-2.4 1.6-4.4 3.2-5.6" />
+              <path d="M8.7 19l.9-1.5c1.6.4 3.2.4 4.8 0" />
+              <circle cx="9.6" cy="13.2" r="1" />
+              <circle cx="14.4" cy="13.2" r="1" />
+            </svg>
+          </a>
+          <a href="https://wa.me/6285930411943" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" />
+              <path d="M9.1 8.8c.2-.4.4-.4.7-.4h.6c.2 0 .5.1.6.4l.8 1.9c.1.2.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.3.6.9 1.3 1.6 1.8.6.5 1.2.7 1.5.8.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.7-.1l1.8.8c.2.1.4.3.4.6 0 .4-.1 1-.5 1.4-.4.4-1 .7-1.6.7-.9 0-2-.3-3.5-1.2-1.5-.9-2.7-2.2-3.4-3.6-.6-1.2-.6-2.2-.3-3 .2-.5.5-.8.7-1z" />
+            </svg>
+          </a>
+          <a href="https://fastwork.id/user/fqh.qih" target="_blank" rel="noopener noreferrer" aria-label="Fastwork" title="Fastwork">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 19V5h12" />
+              <path d="M6 12h9" />
+              <circle cx="18" cy="17.5" r="2.2" />
+            </svg>
+          </a>
+          <a href="https://github.com/faqihiqih-sys" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/achmad-faqihuddin-117336386/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg class="social-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+              <path d="M8 10.5v6" />
+              <circle cx="8" cy="7.8" r="0.8" />
+              <path d="M12 16.5v-3.5a2.5 2.5 0 0 1 5 0v3.5" />
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- MODAL 1: DECODE YOUR SCENT -->
+  <div id="decoderModal" class="enigma-modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="mono-gold">INITIATION // DECODE YOUR SCENT</span>
+        <button id="closeDecoderBtn" class="close-x">✕</button>
+      </div>
+      <form id="decoderForm" class="decoder-form">
+        <div class="form-group">
+          <label class="mono-gold">01. SELECT YOUR AURA</label>
+          <div class="pill-options">
+            <label class="pill-radio"><input type="radio" name="mood" value="sovereign" checked /><span>Royal Smoke &amp; Oud</span></label>
+            <label class="pill-radio"><input type="radio" name="mood" value="opulent" /><span>24K Amber &amp; Vanilla</span></label>
+            <label class="pill-radio"><input type="radio" name="mood" value="shadow" /><span>Midnight Leather &amp; Ash</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="mono-gold">02. CORE RAW EXTRACTION</label>
+          <div class="pill-options">
+            <label class="pill-radio"><input type="radio" name="noteFamily" value="oud" checked /><span>Cambodian Oud</span></label>
+            <label class="pill-radio"><input type="radio" name="noteFamily" value="amber" /><span>White Ambergris</span></label>
+            <label class="pill-radio"><input type="radio" name="noteFamily" value="leather" /><span>Tuscan Leather</span></label>
+            <label class="pill-radio"><input type="radio" name="noteFamily" value="iris" /><span>Florentine Orris</span></label>
+            <label class="pill-radio"><input type="radio" name="noteFamily" value="honey" /><span>Black Honey &amp; Cacao</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="mono-gold">03. SILLAGE INTENSITY</label>
+          <div class="pill-options">
+            <label class="pill-radio"><input type="radio" name="sillage" value="velvet" checked /><span>Intimate Velvet</span></label>
+            <label class="pill-radio"><input type="radio" name="sillage" value="nuclear" /><span>Sovereign Projection</span></label>
+          </div>
+        </div>
+
+        <button type="submit" class="oval-btn full"><span>DECODE FORMULA</span></button>
+      </form>
+      <div id="decoderResult" class="decoder-result hidden"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AUCTION DETAILS & BID NOW -->
+  <div id="auctionModal" class="enigma-modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card small">
+      <div class="modal-header">
+        <span class="mono-gold" id="auctionModalTag">VAULT AUCTION</span>
+        <button id="closeAuctionModalBtn" class="close-x">✕</button>
+      </div>
+      <h3 id="auctionModalTitle" class="modal-serif-title">Perfume Lot</h3>
+      <p id="auctionModalDesc" class="modal-desc"></p>
+      <p id="auctionModalBidInfo" class="mono-gold" style="margin: 1rem 0;"></p>
+      <form id="bidForm" class="bid-form">
+        <input type="hidden" id="bidLotId" />
+        <input type="number" id="bidInput" step="5" required />
+        <button type="submit" class="oval-btn full"><span>CONFIRM VAULT BID</span></button>
+      </form>
+      <p id="bidError" class="error-text"></p>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FOOTER DOCUMENT CARD (ROUNDED GLASS, NOT FULLSCREEN) -->
+  <div id="footerDocModal" class="footer-doc-modal is-closed" aria-hidden="true">
+    <div class="footer-doc-backdrop" id="footerDocBackdrop"></div>
+    <div id="footerDocCard" class="footer-doc-card is-ledger" role="dialog" aria-modal="true" aria-labelledby="footerDocHeading">
+      <div class="footer-doc-head">
+        <span class="footer-doc-kicker" id="footerDocKicker">ARCHIVE // BRIEF</span>
+        <button type="button" id="closeFooterDocBtn" class="footer-doc-close" aria-label="Tutup">✕</button>
+      </div>
+      <h3 class="footer-doc-heading" id="footerDocHeading">Document Title</h3>
+      <div class="footer-doc-body" id="footerDocBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/react-sections.tsx"></script>
+  <script>
+    setTimeout(() => {
+      const p = document.getElementById('preloader');
+      if (p) p.style.display = 'none';
+    }, 2800);
+
+    // Distinct Interactive Cards for Every Footer Link (Matched Rounded Glass Card, Not Fullscreen)
+    (function initFooterDocumentCards() {
+      const triggers = document.querySelectorAll('.js-footer-doc');
+      const modal = document.getElementById('footerDocModal');
+      const card = document.getElementById('footerDocCard');
+      const backdrop = document.getElementById('footerDocBackdrop');
+      const closeBtn = document.getElementById('closeFooterDocBtn');
+      const kickerEl = document.getElementById('footerDocKicker');
+      const headingEl = document.getElementById('footerDocHeading');
+      const bodyEl = document.getElementById('footerDocBody');
+
+      if (!triggers.length || !modal || !card || !bodyEl) return;
+
+      const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
+      let closeTimer = null;
+      let scrambleRaf = null;
+
+      const DOCS = {
+        faq: {
+          styleClass: 'is-ledger',
+          kicker: '01 // QUESTIONS',
+          heading: 'Asked & Unsealed',
+          render: () => `
+            <div class="faq-item-row">
+              <button type="button" class="faq-q-btn">
+                <span class="faq-q-meta">
+                  <span class="faq-q-idx">I</span>
+                  <span>Apakah halaman dan katalog di demo ini interaktif?</span>
+                </span>
+                <span class="faq-q-toggle">+</span>
+              </button>
+              <div class="faq-a-panel">
+                Seluruh alur simulasi—mulai dari decoder aroma, perburuan harga target, hingga lelang lot—dirancang untuk memperlihatkan respons UI secara langsung tanpa perlu memuat ulang halaman.
+              </div>
+            </div>
+            <div class="faq-item-row">
+              <button type="button" class="faq-q-btn">
+                <span class="faq-q-meta">
+                  <span class="faq-q-idx">II</span>
+                  <span>Bagaimana cara memesan pembuatan web serupa?</span>
+                </span>
+                <span class="faq-q-toggle">+</span>
+              </button>
+              <div class="faq-a-panel">
+                Kirimkan referensi konsep, fitur utama, serta target rilis melalui kanal resmi di bagian sosial media atau halaman Fastwork / WhatsApp untuk penjadwalan diskusi teknis.
+              </div>
+            </div>
+            <div class="faq-item-row">
+              <button type="button" class="faq-q-btn">
+                <span class="faq-q-meta">
+                  <span class="faq-q-idx">III</span>
+                  <span>Bisakah animasi dan nuansa visualnya disesuaikan ulang?</span>
+                </span>
+                <span class="faq-q-toggle">+</span>
+              </button>
+              <div class="faq-a-panel">
+                Ya. Palet warna, tipografi, transisi, dan struktur konten dapat diadaptasi agar selaras dengan identitas merek maupun kebutuhan produk Anda.
+              </div>
+            </div>
+          `
+        },
+        tc: {
+          styleClass: 'is-dispatch',
+          kicker: '02 // CHARTER',
+          heading: 'Terms of Entry',
+          render: () => `
+            <div class="tc-clause-grid">
+              <div class="tc-clause-box">
+                <span class="tc-clause-code">I</span>
+                <div>
+                  <span class="tc-clause-title">EXHIBITION SCOPE</span>
+                  <p>Halaman ini berfungsi sebagai etalase interaktif untuk mendemonstrasikan tata letak, gerak visual, dan struktur antarmuka digital.</p>
+                </div>
+              </div>
+              <div class="tc-clause-box">
+                <span class="tc-clause-code">II</span>
+                <div>
+                  <span class="tc-clause-title">AUTHORSHIP &amp; ASSETS</span>
+                  <p>Susunan kode presentasi, gaya visual, dan gubahan antarmuka berada di bawah hak cipta pembuatnya; penyalinan mentah untuk komersial tanpa izin tidak diperkenankan.</p>
+                </div>
+              </div>
+              <div class="tc-clause-box">
+                <span class="tc-clause-code">III</span>
+                <div>
+                  <span class="tc-clause-title">SIMULATED TELEMETRY</span>
+                  <p>Angka penawaran, status lelang, dan respons formulir di dalam demo bersifat ilustratif guna memperagakan perilaku antarmuka pengguna.</p>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        shipping: {
+          styleClass: 'is-monolith',
+          kicker: '03 // DISPATCH',
+          heading: 'Transit & Return',
+          render: () => `
+            <ol class="ship-step-list">
+              <li class="ship-step-item">
+                <span class="ship-step-title">Batch Seal &amp; Armor</span>
+                <p>Setiap paket diperiksa kesesuaian item, disegel rapat, lalu dikemas dengan bantalan pelindung sebelum diserahkan ke kurir.</p>
+              </li>
+              <li class="ship-step-item">
+                <span class="ship-step-title">Route &amp; Arrival Window</span>
+                <p>Nomor resi dikirimkan setelah label pengiriman tercetak, dengan estimasi waktu tempuh menyesuaikan zona tujuan dan antrean ekspedisi.</p>
+              </li>
+              <li class="ship-step-item">
+                <span class="ship-step-title">Claim &amp; Return Protocol</span>
+                <p>Jika terjadi ketidaksesuaian kiriman atau kerusakan transit, laporkan disertai bukti foto/video unboxing maksimal 2×24 jam setelah paket diterima.</p>
+              </li>
+            </ol>
+          `
+        },
+        privacy: {
+          styleClass: 'is-matrix',
+          kicker: '04 // PRIVACY',
+          heading: 'Data Sanctuary',
+          render: () => `
+            <p class="policy-statement">Kami hanya menyimpan apa yang Anda titipkan secara sadar.</p>
+            <p class="policy-sub">Detail seperti alamat email saat mendaftar pembaruan atau pesan kontak tidak diperjualbelikan ke pihak ketiga dan hanya dipakai untuk menanggapi permintaan Anda.</p>
+            <div class="policy-toggle-bar">
+              <span class="policy-state-chip" id="privacyStatusText">VAULT MODE // STRICT</span>
+              <button type="button" class="policy-action-btn" id="togglePrivacyBtn">Switch to Compact</button>
+            </div>
+          `
+        },
+        cookies: {
+          styleClass: 'is-ledger',
+          kicker: '05 // COOKIES',
+          heading: 'Browser Memory',
+          render: () => `
+            <p class="policy-statement">Jejak lokal dijaga seperlunya agar alur tetap mulus.</p>
+            <p class="policy-sub">Browser dapat menyimpan preferensi antarmuka sementara seperti status suara atau isi keranjang simulasi, dan dapat dibersihkan kapan saja dari pengaturan browser.</p>
+            <div class="policy-toggle-bar">
+              <span class="policy-state-chip" id="cookieStatusText">MEMORY // ESSENTIAL ONLY</span>
+              <button type="button" class="policy-action-btn" id="toggleCookieBtn">Expand Local State</button>
+            </div>
+          `
+        }
+      };
+
+      function runScrambleHeading(targetText) {
+        if (!headingEl) return;
+        if (scrambleRaf) cancelAnimationFrame(scrambleRaf);
+
+        const duration = 420;
+        const start = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const lockedChars = Math.floor(progress * targetText.length);
+          let output = '';
+
+          for (let i = 0; i < targetText.length; i++) {
+            if (targetText[i] === ' ') {
+              output += ' ';
+            } else if (i < lockedChars) {
+              output += targetText[i];
+            } else {
+              output += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+          }
+
+          headingEl.textContent = output;
+
+          if (progress < 1) {
+            scrambleRaf = requestAnimationFrame(step);
+          } else {
+            headingEl.textContent = targetText;
+            scrambleRaf = null;
+          }
+        };
+
+        scrambleRaf = requestAnimationFrame(step);
+      }
+
+      function bindDynamicControls(docKey) {
+        if (docKey === 'faq') {
+          bodyEl.querySelectorAll('.faq-q-btn').forEach((btn) => {
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const row = btn.closest('.faq-item-row');
+              const willOpen = !row.classList.contains('is-open');
+
+              bodyEl.querySelectorAll('.faq-item-row').forEach((otherRow) => {
+                otherRow.classList.remove('is-open');
+                const otherSign = otherRow.querySelector('.faq-q-toggle');
+                if (otherSign) otherSign.textContent = '+';
+              });
+
+              if (willOpen) {
+                row.classList.add('is-open');
+                const sign = btn.querySelector('.faq-q-toggle');
+                if (sign) sign.textContent = '−';
+              }
+            });
+          });
+        }
+
+        if (docKey === 'privacy') {
+          let strictMode = true;
+          const statusEl = document.getElementById('privacyStatusText');
+          const toggleBtn = document.getElementById('togglePrivacyBtn');
+          if (toggleBtn && statusEl) {
+            toggleBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              strictMode = !strictMode;
+              statusEl.textContent = strictMode
+                ? 'VAULT MODE // STRICT'
+                : 'VAULT MODE // COMPACT SESSION';
+              toggleBtn.textContent = strictMode
+                ? 'Switch to Compact'
+                : 'Restore Strict';
+            });
+          }
+        }
+
+        if (docKey === 'cookies') {
+          let essentialOnly = true;
+          const statusEl = document.getElementById('cookieStatusText');
+          const toggleBtn = document.getElementById('toggleCookieBtn');
+          if (toggleBtn && statusEl) {
+            toggleBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              essentialOnly = !essentialOnly;
+              statusEl.textContent = essentialOnly
+                ? 'MEMORY // ESSENTIAL ONLY'
+                : 'MEMORY // LOCAL PREFS ON';
+              toggleBtn.textContent = essentialOnly
+                ? 'Expand Local State'
+                : 'Essential Only';
+            });
+          }
+        }
+      }
+
+      function openDocCard(docKey) {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+
+        const entry = DOCS[docKey] || DOCS.faq;
+        card.className = `footer-doc-card ${entry.styleClass}`;
+        kickerEl.textContent = entry.kicker;
+        headingEl.textContent = entry.heading;
+        bodyEl.innerHTML = entry.render();
+        bindDynamicControls(docKey);
+
+        modal.classList.remove('is-closed', 'hidden', 'is-open', 'is-shake');
+        modal.setAttribute('aria-hidden', 'false');
+
+        void modal.offsetWidth;
+        modal.classList.add('is-open');
+        void modal.offsetWidth;
+        modal.classList.add('is-shake');
+
+        runScrambleHeading(entry.heading);
+      }
+
+      function closeDocCard() {
+        modal.classList.remove('is-open', 'is-shake');
+        modal.setAttribute('aria-hidden', 'true');
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          if (!modal.classList.contains('is-open')) {
+            modal.classList.add('is-closed');
+          }
+        }, 250);
+      }
+
+      triggers.forEach((link) => {
+        link.addEventListener(
+          'click',
+          (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') {
+              e.stopImmediatePropagation();
+            }
+            const key = link.getAttribute('data-doc');
+            openDocCard(key);
+          },
+          true
+        );
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeDocCard);
+      if (backdrop) backdrop.addEventListener('click', closeDocCard);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeDocCard();
+        }
+      });
+    })();
+
+    // Interactive white gloss sheen & O/X icon state sync on Glassy Menu Button
+    (function initGlassyMenuButton() {
+      const btn = document.getElementById('menuToggleBtn');
+      const overlay = document.getElementById('fullMenuOverlay');
+      if (!btn) return;
+
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        btn.style.setProperty('--gx', `${x.toFixed(1)}%`);
+        btn.style.setProperty('--gy', `${y.toFixed(1)}%`);
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        btn.style.removeProperty('--gx');
+        btn.style.removeProperty('--gy');
+      });
+
+      function updateIconState() {
+        const expanded =
+          btn.getAttribute('aria-expanded') === 'true' ||
+          btn.classList.contains('is-open') ||
+          btn.classList.contains('active') ||
+          (overlay && overlay.getAttribute('aria-hidden') === 'false');
+        btn.classList.toggle('is-close-state', Boolean(expanded));
+      }
+
+      const observer = new MutationObserver(updateIconState);
+      observer.observe(btn, { attributes: true, attributeFilter: ['aria-expanded', 'class'] });
+      if (overlay) {
+        observer.observe(overlay, { attributes: true, attributeFilter: ['aria-hidden', 'class'] });
+      }
+    })();
+
+    // Toggle Enigma-style site info popover on custom logo click
+    (function initSiteInfoPopover() {
+      const infoBtn = document.getElementById('siteInfoBtn');
+      const popover = document.getElementById('siteInfoPopover');
+      const closeBtn = document.getElementById('closeSiteInfoBtn');
+
+      if (!infoBtn || !popover) return;
+
+      function setOpen(isOpen) {
+        popover.classList.toggle('is-open', isOpen);
+        popover.setAttribute('aria-hidden', String(!isOpen));
+        infoBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      infoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentlyOpen = popover.classList.contains('is-open');
+        setOpen(!currentlyOpen);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setOpen(false));
+      }
+
+      document.addEventListener('click', (e) => {
+        if (
+          popover.classList.contains('is-open') &&
+          !popover.contains(e.target) &&
+          !infoBtn.contains(e.target)
+        ) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popover.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      });
+    })();
+
+    // Vault Account & Cart Rounded Glass Popovers Directly Below Clicked Trigger (Hero & Full Menu)
+    (function initVaultRoundedGlassPopovers() {
+      const accountTriggers = document.querySelectorAll('.js-account-trigger');
+      const cartTriggers = document.querySelectorAll('#cartTrigger, .menu-cart-trigger');
+
+      const backdrop = document.getElementById('vaultGlassBackdrop');
+      const accountToast = document.getElementById('vaultAccountToast');
+      const cartToast = document.getElementById('vaultCartToast');
+
+      const closeAccountBtn = document.getElementById('closeVaultToastBtn');
+      const closeCartBtn = document.getElementById('closeVaultCartBtn');
+      const accountTitleEl = document.getElementById('vaultToastTitle');
+      const cartTitleEl = document.getElementById('vaultCartTitle');
+      const accountBarEl = accountToast ? accountToast.querySelector('.vault-toast-bar') : null;
+      const cartBarEl = cartToast ? cartToast.querySelector('.vault-toast-bar') : null;
+
+      const decoderBtn = document.getElementById('vaultCartDecoderBtn');
+      const auctionsLink = document.getElementById('vaultCartAuctionsLink');
+
+      if (!accountToast || !cartToast) return;
+
+      const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
+      let hideTimer = null;
+      let accountScrambleRaf = null;
+      let cartScrambleRaf = null;
+      let activePopover = null;
+      let activeAnchor = null;
+
+      const syncBackdrop = () => {
+        if (!backdrop) return;
+        const anyOpen =
+          accountToast.classList.contains('is-visible') ||
+          cartToast.classList.contains('is-visible');
+        backdrop.classList.toggle('is-visible', anyOpen);
+        backdrop.setAttribute('aria-hidden', String(!anyOpen));
+      };
+
+      const positionBelowAnchor = (toastEl, anchorEl) => {
+        if (!toastEl || !anchorEl) return;
+        const rect = anchorEl.getBoundingClientRect();
+        const margin = 12;
+        const cardWidth = Math.min(338, window.innerWidth - margin * 2);
+
+        const anchorCenterX = rect.left + rect.width * 0.5;
+        let cardLeft = anchorCenterX - cardWidth * 0.5;
+        cardLeft = Math.max(margin, Math.min(window.innerWidth - cardWidth - margin, cardLeft));
+
+        const topPos = Math.max(margin, rect.bottom + 10);
+        const arrowOffset = Math.max(20, Math.min(cardWidth - 20, anchorCenterX - cardLeft));
+
+        toastEl.style.width = `${cardWidth}px`;
+        toastEl.style.setProperty('--toast-top', `${Math.round(topPos)}px`);
+        toastEl.style.setProperty('--toast-left', `${Math.round(cardLeft)}px`);
+        toastEl.style.setProperty('--toast-shift-x', '0px');
+        toastEl.style.setProperty('--toast-arrow-left', `${Math.round(arrowOffset)}px`);
+      };
+
+      const runScramble = (el, targetText, getRaf, setRaf) => {
+        if (!el) return;
+        const prevRaf = getRaf();
+        if (prevRaf) cancelAnimationFrame(prevRaf);
+
+        const duration = 420;
+        const start = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const lockedChars = Math.floor(progress * targetText.length);
+          let output = '';
+
+          for (let i = 0; i < targetText.length; i++) {
+            if (targetText[i] === ' ') {
+              output += ' ';
+            } else if (i < lockedChars) {
+              output += targetText[i];
+            } else {
+              output += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+          }
+
+          el.textContent = output;
+
+          if (progress < 1) {
+            setRaf(requestAnimationFrame(step));
+          } else {
+            el.textContent = targetText;
+            setRaf(null);
+          }
+        };
+
+        setRaf(requestAnimationFrame(step));
+      };
+
+      const hideAll = () => {
+        [accountToast, cartToast].forEach((el) => {
+          el.classList.remove('is-visible', 'is-shake');
+          el.setAttribute('aria-hidden', 'true');
+        });
+        activePopover = null;
+        activeAnchor = null;
+        syncBackdrop();
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      };
+
+      const showPopover = (targetToast, otherToast, anchorEl, titleText, barEl, scrambleFn) => {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+
+        otherToast.classList.remove('is-visible', 'is-shake');
+        otherToast.setAttribute('aria-hidden', 'true');
+
+        activePopover = targetToast;
+        activeAnchor = anchorEl;
+        positionBelowAnchor(targetToast, anchorEl);
+
+        targetToast.classList.remove('is-shake');
+        if (barEl) {
+          barEl.style.animation = 'none';
+          void barEl.offsetWidth;
+          barEl.style.animation = '';
+        }
+
+        targetToast.classList.add('is-visible');
+        targetToast.setAttribute('aria-hidden', 'false');
+        syncBackdrop();
+
+        void targetToast.offsetWidth;
+        targetToast.classList.add('is-shake');
+
+        scrambleFn(titleText);
+        hideTimer = setTimeout(hideAll, 4000);
+      };
+
+      accountTriggers.forEach((link) => {
+        link.addEventListener(
+          'click',
+          (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') {
+              e.stopImmediatePropagation();
+            }
+            showPopover(
+              accountToast,
+              cartToast,
+              link,
+              'INITIATE NOT FOUND',
+              accountBarEl,
+              (txt) =>
+                runScramble(
+                  accountTitleEl,
+                  txt,
+                  () => accountScrambleRaf,
+                  (id) => {
+                    accountScrambleRaf = id;
+                  }
+                )
+            );
+          },
+          true
+        );
+      });
+
+      cartTriggers.forEach((btn) => {
+        btn.addEventListener(
+          'click',
+          (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') {
+              e.stopImmediatePropagation();
+            }
+            showPopover(
+              cartToast,
+              accountToast,
+              btn,
+              'VAULT CART SHOWCASE',
+              cartBarEl,
+              (txt) =>
+                runScramble(
+                  cartTitleEl,
+                  txt,
+                  () => cartScrambleRaf,
+                  (id) => {
+                    cartScrambleRaf = id;
+                  }
+                )
+            );
+          },
+          true
+        );
+      });
+
+      if (decoderBtn) {
+        decoderBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideAll();
+          const decoderTrigger = document.querySelector('.open-decoder');
+          if (decoderTrigger) decoderTrigger.click();
+        });
+      }
+
+      if (auctionsLink) {
+        auctionsLink.addEventListener('click', () => {
+          const menuCloseBtn = document.getElementById('menuCloseBtn');
+          if (menuCloseBtn) menuCloseBtn.click();
+          hideAll();
+        });
+      }
+
+      if (closeAccountBtn) closeAccountBtn.addEventListener('click', hideAll);
+      if (closeCartBtn) closeCartBtn.addEventListener('click', hideAll);
+      if (backdrop) backdrop.addEventListener('click', hideAll);
+
+      window.addEventListener(
+        'resize',
+        () => {
+          if (activePopover && activePopover.classList.contains('is-visible') && activeAnchor) {
+            positionBelowAnchor(activePopover, activeAnchor);
+          }
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activePopover) {
+          hideAll();
+        }
+      });
+    })();
+
+    // Sync 3D flip/spin animation of bottom-right custom logo with hero NOCTIS logo
+    (function syncDockBrandLogo() {
+      const heroLogo = document.getElementById('brandFlipLogo');
+      const dockLogo = document.getElementById('dockCustomLogo');
+      if (!heroLogo || !dockLogo) return;
+
+      function tick() {
+        const firstChar = heroLogo.children[0];
+        let activeTransform = '';
+
+        if (heroLogo.style.transform && heroLogo.style.transform !== 'none') {
+          activeTransform = heroLogo.style.transform;
+        } else if (firstChar && firstChar.style.transform && firstChar.style.transform !== 'none') {
+          activeTransform = firstChar.style.transform;
+        } else {
+          const computedParent = getComputedStyle(heroLogo).transform;
+          const computedChild = firstChar ? getComputedStyle(firstChar).transform : 'none';
+          if (computedParent && computedParent !== 'none') {
+            activeTransform = computedParent;
+          } else if (computedChild && computedChild !== 'none') {
+            activeTransform = computedChild;
+          }
+        }
+
+        if (dockLogo.style.transform !== activeTransform) {
+          dockLogo.style.transform = activeTransform;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+
+    // Sync 3D menu logo animation with hero logo
+    (function syncMenuBrandLogo() {
+      const heroLogo = document.getElementById('brandFlipLogo');
+      const menuLogo = document.getElementById('menuBrandFlipLogo');
+      const mainCartCount = document.getElementById('cartCount');
+      const menuCartCount = document.querySelector('.menu-cart-count');
+
+      if (!heroLogo || !menuLogo) return;
+
+      let lastHtml = '';
+
+      function tick() {
+        if (heroLogo.innerHTML !== lastHtml) {
+          lastHtml = heroLogo.innerHTML;
+          menuLogo.innerHTML = lastHtml;
+        }
+
+        const heroTransform =
+          heroLogo.style.transform || getComputedStyle(heroLogo).transform;
+
+        if (heroTransform && heroTransform !== 'none') {
+          menuLogo.style.transform = heroTransform;
+        }
+
+        const heroChildren = heroLogo.children;
+        const menuChildren = menuLogo.children;
+        const len = Math.min(heroChildren.length, menuChildren.length);
+
+        for (let i = 0; i < len; i++) {
+          const hStyle = heroChildren[i].style;
+          const mStyle = menuChildren[i].style;
+
+          if (hStyle.transform) mStyle.transform = hStyle.transform;
+          if (hStyle.opacity) mStyle.opacity = hStyle.opacity;
+          if (hStyle.visibility) mStyle.visibility = hStyle.visibility;
+        }
+
+        if (
+          mainCartCount &&
+          menuCartCount &&
+          menuCartCount.textContent !== mainCartCount.textContent
+        ) {
+          menuCartCount.textContent = mainCartCount.textContent;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+
+    // Kunci posisi lengkungan Mini Manifesto tepat 0px ke lingkaran dalam Hero
+    (function syncHeroManifestoArc() {
+      const heroSection = document.getElementById('heroSection');
+      const heroSvg = document.querySelector('.hero-orbit-svg');
+      const bridgeSvg = document.getElementById('manifestoHeroBridgeSvg');
+      const bridgeCircle = document.getElementById('manifestoHeroBridgeCircle');
+      const track = document.getElementById('horizontalTrack');
+
+      if (!heroSection || !heroSvg || !bridgeSvg || !bridgeCircle) return;
+
+      function updateArcPosition() {
+        const heroCTM = heroSvg.getScreenCTM();
+        const bridgeCTM = bridgeSvg.getScreenCTM();
+        if (!heroCTM || !bridgeCTM || !heroCTM.a || !bridgeCTM.a) return;
+
+        // Posisi & radius lingkaran dalam Hero dalam piksel layar nyata
+        const heroScreenCx = heroCTM.a * 720 + heroCTM.e;
+        const heroScreenCy = heroCTM.d * 495 + heroCTM.f;
+        const heroScreenR = heroCTM.a * 432;
+
+        // Kompensasi pergeseran horizontal track & pin vertikal saat scroll/resize
+        const trackX = track ? new DOMMatrix(getComputedStyle(track).transform).m41 : 0;
+        const seamBridgeTop = heroSvg.getBoundingClientRect().top + heroSection.offsetHeight;
+        const deltaTop = seamBridgeTop - bridgeSvg.getBoundingClientRect().top;
+
+        const baseBridgeE = bridgeCTM.e - trackX;
+        const baseBridgeF = bridgeCTM.f + deltaTop;
+
+        const cx = (heroScreenCx - baseBridgeE) / bridgeCTM.a;
+        const cy = (heroScreenCy - baseBridgeF) / bridgeCTM.d;
+        const r = heroScreenR / bridgeCTM.a;
+
+        bridgeCircle.setAttribute('cx', cx.toFixed(3));
+        bridgeCircle.setAttribute('cy', cy.toFixed(3));
+        bridgeCircle.setAttribute('r', r.toFixed(3));
+      }
+
+      updateArcPosition();
+      requestAnimationFrame(updateArcPosition);
+      window.addEventListener('load', updateArcPosition, { once: true });
+      window.addEventListener('resize', updateArcPosition, { passive: true });
+    })();
+  </script>
+  <script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const initFooterLightning = () => {
+    const footer = document.getElementById('og-updates');
+    if (!footer) return;
+
+    const existing = footer.querySelector('.footer-lightning-canvas');
+    if (existing) existing.remove();
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'footer-lightning-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    footer.insertBefore(canvas, footer.firstChild);
+
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isVisible = false;
+    let rafId = null;
+    let nextStrikeAt = performance.now() + 300;
+    let activeStrike = null;
+
+    const resize = () => {
+      const rect = footer.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    // Algoritma midpoint displacement seperti sebelumnya (lekukan alami tanpa zigzag rapat)
+    const subdivideBolt = (x1, y1, x2, y2, displace, depth) => {
+      if (depth <= 0) return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      const nx = -dy / len;
+      const ny = dx / len;
+
+      const offset = (Math.random() - 0.5) * displace;
+      const midX = (x1 + x2) * 0.5 + nx * offset;
+      const midY = (y1 + y2) * 0.5 + ny * offset;
+
+      const left = subdivideBolt(x1, y1, midX, midY, displace * 0.52, depth - 1);
+      const right = subdivideBolt(midX, midY, x2, y2, displace * 0.52, depth - 1);
+      return left.slice(0, -1).concat(right);
+    };
+
+    const createStrike = () => {
+      // Pertahankan arah kemunculan: atas (46%), samping kiri (27%), samping kanan (27%)
+      const roll = Math.random();
+      const originType = roll < 0.46 ? 'top' : roll < 0.73 ? 'left' : 'right';
+
+      let start;
+      let end;
+
+      if (originType === 'top') {
+        const onLeft = Math.random() < 0.5;
+        start = {
+          x: width * (onLeft ? 0.14 + Math.random() * 0.28 : 0.58 + Math.random() * 0.28),
+          y: -height * 0.02
+        };
+        end = {
+          x: start.x + (onLeft ? 1 : -1) * width * (0.05 + Math.random() * 0.14),
+          y: height * (0.48 + Math.random() * 0.28)
+        };
+      } else if (originType === 'left') {
+        start = {
+          x: -width * 0.02,
+          y: height * (0.12 + Math.random() * 0.34)
+        };
+        end = {
+          x: width * (0.28 + Math.random() * 0.22),
+          y: start.y + height * (0.14 + Math.random() * 0.26)
+        };
+      } else {
+        start = {
+          x: width * 1.02,
+          y: height * (0.12 + Math.random() * 0.34)
+        };
+        end = {
+          x: width * (0.50 + Math.random() * 0.22),
+          y: start.y + height * (0.14 + Math.random() * 0.26)
+        };
+      }
+
+      const boltLen = Math.hypot(end.x - start.x, end.y - start.y);
+      const mainPoints = subdivideBolt(
+        start.x,
+        start.y,
+        end.x,
+        end.y,
+        Math.min(boltLen * 0.18, 92),
+        5
+      );
+
+      // Cabang utama & sub-ranting
+      const branches = [];
+      const primaryCount = 2 + Math.floor(Math.random() * 2);
+
+      for (let i = 0; i < primaryCount; i++) {
+        const ratio = 0.22 + i * 0.22 + Math.random() * 0.08;
+        const idx = Math.min(mainPoints.length - 4, Math.floor(mainPoints.length * ratio));
+        const p0 = mainPoints[idx];
+        const p1 = mainPoints[idx + 2] || mainPoints[mainPoints.length - 1];
+        if (!p0 || !p1) continue;
+
+        const baseAngle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+        const spread = (Math.random() < 0.5 ? -1 : 1) * (0.32 + Math.random() * 0.34);
+        const branchAngle = baseAngle + spread;
+        const branchLen = boltLen * (0.26 + Math.random() * 0.2);
+
+        const branchEnd = {
+          x: p0.x + Math.cos(branchAngle) * branchLen,
+          y: p0.y + Math.sin(branchAngle) * branchLen
+        };
+
+        const branchPoints = subdivideBolt(
+          p0.x,
+          p0.y,
+          branchEnd.x,
+          branchEnd.y,
+          branchLen * 0.16,
+          4
+        );
+        branches.push({ points: branchPoints, weight: 0.62 });
+
+        if (Math.random() < 0.6 && branchPoints.length > 6) {
+          const subIdx = Math.floor(branchPoints.length * 0.45);
+          const sp0 = branchPoints[subIdx];
+          const subAngle = branchAngle + (Math.random() < 0.5 ? -1 : 1) * 0.4;
+          const subLen = branchLen * 0.48;
+          const subPoints = subdivideBolt(
+            sp0.x,
+            sp0.y,
+            sp0.x + Math.cos(subAngle) * subLen,
+            sp0.y + Math.sin(subAngle) * subLen,
+            subLen * 0.14,
+            3
+          );
+          branches.push({ points: subPoints, weight: 0.34 });
+        }
+      }
+
+      // Lapisan awan yang menutupi sebagian petir
+      const isCloudVeiled = Math.random() < 0.68;
+      const cloudVeils = [];
+
+      if (isCloudVeiled) {
+        cloudVeils.push({
+          x: start.x + (end.x - start.x) * 0.08,
+          y: start.y + (end.y - start.y) * 0.08,
+          rx: Math.max(width * 0.14, 120),
+          ry: Math.max(height * 0.16, 95),
+          strength: 0.94,
+          driftX: (Math.random() - 0.5) * 14
+        });
+
+        const midVeilCount = Math.random() < 0.55 ? 2 : 1;
+        for (let v = 0; v < midVeilCount; v++) {
+          const tPos = v === 0 ? 0.34 + Math.random() * 0.16 : 0.62 + Math.random() * 0.16;
+          const pt = mainPoints[Math.floor(mainPoints.length * tPos)] || end;
+          cloudVeils.push({
+            x: pt.x + (Math.random() - 0.5) * 40,
+            y: pt.y + (Math.random() - 0.5) * 25,
+            rx: Math.max(width * (0.11 + Math.random() * 0.08), 95),
+            ry: Math.max(height * (0.11 + Math.random() * 0.07), 70),
+            strength: 0.82 + Math.random() * 0.14,
+            driftX: (Math.random() - 0.5) * 18
+          });
+        }
+      }
+
+      const midPt = mainPoints[Math.floor(mainPoints.length * 0.38)] || start;
+
+      return {
+        startTime: performance.now(),
+        duration: 460 + Math.random() * 170,
+        glowX: midPt.x,
+        glowY: midPt.y,
+        mainPoints,
+        branches,
+        cloudVeils
+      };
+    };
+
+    const getEnvelope = (t) => {
+      if (t < 0.11) return t / 0.11;
+      if (t < 0.23) return 1 - ((t - 0.11) / 0.12) * 0.76;
+      if (t < 0.35) return 0.24 + ((t - 0.23) / 0.12) * 0.58;
+      return Math.max(0, 0.82 * Math.pow(1 - (t - 0.35) / 0.65, 1.75));
+    };
+
+    const drawTaperedPath = (points, maxWidth, colorFn, visibleRatio = 1) => {
+      if (points.length < 2) return;
+      const limit = Math.max(2, Math.floor(points.length * visibleRatio));
+      const buckets = 5;
+      const chunkSize = Math.max(1, Math.ceil((limit - 1) / buckets));
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      for (let b = 0; b < buckets; b++) {
+        const startIdx = b * chunkSize;
+        if (startIdx >= limit - 1) break;
+        const endIdx = Math.min(limit - 1, (b + 1) * chunkSize);
+        const progress = b / buckets;
+        const taper = 1 - progress * 0.78;
+
+        ctx.beginPath();
+        ctx.moveTo(points[startIdx].x, points[startIdx].y);
+        for (let i = startIdx + 1; i <= endIdx; i++) {
+          ctx.lineTo(points[i].x, points[i].y);
+        }
+        ctx.lineWidth = Math.max(0.45, maxWidth * taper);
+        ctx.strokeStyle = colorFn(taper);
+        ctx.stroke();
+      }
+    };
+
+    const render = (now) => {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (!activeStrike && now >= nextStrikeAt) {
+        activeStrike = createStrike();
+      }
+
+      if (activeStrike) {
+        const elapsed = now - activeStrike.startTime;
+        const progress = elapsed / activeStrike.duration;
+
+        if (progress >= 1) {
+          activeStrike = null;
+          const quickFollowUp = Math.random() < 0.22;
+          nextStrikeAt = now + (quickFollowUp ? 550 : 2000 + Math.random() * 2200);
+        } else {
+          const alpha = getEnvelope(progress);
+          const propagation = Math.min(1, progress / 0.12);
+
+          ctx.globalCompositeOperation = 'source-over';
+          drawTaperedPath(
+            activeStrike.mainPoints,
+            7.5,
+            (t) => `rgba(179, 107, 74, ${(0.24 * alpha * t).toFixed(3)})`,
+            propagation
+          );
+          drawTaperedPath(
+            activeStrike.mainPoints,
+            2.8,
+            (t) => `rgba(240, 200, 166, ${(0.56 * alpha * (0.4 + 0.6 * t)).toFixed(3)})`,
+            propagation
+          );
+          drawTaperedPath(
+            activeStrike.mainPoints,
+            1.25,
+            () => `rgba(255, 250, 242, ${(0.95 * alpha).toFixed(3)})`,
+            propagation
+          );
+
+          for (const branch of activeStrike.branches) {
+            const w = branch.weight;
+            drawTaperedPath(
+              branch.points,
+              2.6 * w,
+              (t) => `rgba(240, 200, 166, ${(0.34 * w * alpha * t).toFixed(3)})`,
+              propagation
+            );
+            drawTaperedPath(
+              branch.points,
+              0.95 * w,
+              () => `rgba(255, 249, 240, ${(0.72 * w * alpha).toFixed(3)})`,
+              propagation
+            );
+          }
+
+          if (activeStrike.cloudVeils.length > 0) {
+            ctx.globalCompositeOperation = 'destination-out';
+            for (const veil of activeStrike.cloudVeils) {
+              const vx = veil.x + veil.driftX * progress;
+              const vy = veil.y;
+              ctx.save();
+              ctx.translate(vx, vy);
+              ctx.scale(1, veil.ry / veil.rx);
+              const maskGrad = ctx.createRadialGradient(0, 0, veil.rx * 0.12, 0, 0, veil.rx);
+              maskGrad.addColorStop(0, `rgba(0, 0, 0, ${veil.strength.toFixed(2)})`);
+              maskGrad.addColorStop(0.55, `rgba(0, 0, 0, ${(veil.strength * 0.68).toFixed(2)})`);
+              maskGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = maskGrad;
+              ctx.beginPath();
+              ctx.arc(0, 0, veil.rx, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+
+          ctx.globalCompositeOperation = 'source-over';
+          const mainRadius = Math.max(width, height) * 0.44;
+          const mainGlow = ctx.createRadialGradient(
+            activeStrike.glowX,
+            activeStrike.glowY,
+            0,
+            activeStrike.glowX,
+            activeStrike.glowY,
+            mainRadius
+          );
+          mainGlow.addColorStop(0, `rgba(255, 224, 182, ${(0.24 * alpha).toFixed(3)})`);
+          mainGlow.addColorStop(0.45, `rgba(179, 107, 74, ${(0.12 * alpha).toFixed(3)})`);
+          mainGlow.addColorStop(1, 'rgba(10, 10, 10, 0)');
+          ctx.fillStyle = mainGlow;
+          ctx.fillRect(0, 0, width, height);
+
+          for (const veil of activeStrike.cloudVeils) {
+            const vx = veil.x + veil.driftX * progress;
+            const glowR = veil.rx * 1.45;
+            const cloudFlash = ctx.createRadialGradient(vx, veil.y, 0, vx, veil.y, glowR);
+            cloudFlash.addColorStop(0, `rgba(255, 226, 186, ${(0.28 * alpha).toFixed(3)})`);
+            cloudFlash.addColorStop(0.5, `rgba(194, 118, 80, ${(0.14 * alpha).toFixed(3)})`);
+            cloudFlash.addColorStop(1, 'rgba(10, 10, 10, 0)');
+            ctx.fillStyle = cloudFlash;
+            ctx.beginPath();
+            ctx.arc(vx, veil.y, glowR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(render);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting || false;
+        if (isVisible && !rafId) {
+          nextStrikeAt = performance.now() + 300;
+          rafId = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    observer.observe(footer);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFooterLightning);
+  } else {
+    initFooterLightning();
+  }
+})();
+</script>
+<script>
+(() => {
+  const initPerfumeDivineAura = () => {
+    const section = document.getElementById('mystery-box');
+    if (!section) return;
+
+    const stage =
+      section.querySelector('.creation-fresco-stage') ||
+      section.querySelector('.creation-artwork-layer') ||
+      section.querySelector('.mystery-fresco-inner');
+    const frescoImg =
+      section.querySelector('.creation-fresco-img') ||
+      section.querySelector('img');
+    if (!stage || !frescoImg) return;
+
+    stage.querySelectorAll('.perfume-divine-aura-canvas').forEach((el) => el.remove());
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'perfume-divine-aura-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    frescoImg.insertAdjacentElement('afterend', canvas);
+
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isVisible = false;
+    let rafId = null;
+
+    // 68 partikel debu emas halus yang melayang naik secara alami di sekitar sisi botol & daun
+    const stardust = Array.from({ length: 68 }, (_, idx) => {
+      const side = idx % 2 === 0 ? -1 : 1;
+      const goldenRatio = (idx * 0.61803398875) % 1;
+      return {
+        side,
+        progressOffset: goldenRatio,
+        speed: 0.048 + ((idx * 0.13) % 0.052),
+        lateralSpread: 0.12 + ((idx * 0.29) % 1.45),
+        swayFreq: 0.9 + (idx % 5) * 0.28,
+        swayAmp: 0.04 + (idx % 4) * 0.025,
+        twinkleFreq: 1.6 + (idx % 6) * 0.45,
+        phase: idx * 1.37,
+        size: idx % 5 === 0 ? 1.85 : 0.65 + (idx % 4) * 0.28,
+        isBokeh: idx % 4 === 0
+      };
+    });
+
+    // Riak cincin cahaya tipis yang muncul bergantian dan memudar halus
+    const rippleSlots = [
+      { side: -1, xMult: 1.45, yMult: -0.05, rMult: 0.52, period: 6.4, delay: 0.4 },
+      { side: 1,  xMult: 1.32, yMult: 0.12,  rMult: 0.48, period: 6.4, delay: 2.5 },
+      { side: 1,  xMult: 0.68, yMult: -0.78, rMult: 0.38, period: 6.4, delay: 4.5 }
+    ];
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const getLayout = () => {
+      const natW = frescoImg.naturalWidth || 1600;
+      const natH = frescoImg.naturalHeight || 900;
+      const scale = Math.max(width / natW, height / natH);
+      const drawW = natW * scale;
+      const drawH = natH * scale;
+      const offsetX = (width - drawW) * 0.5;
+      const offsetY = (height - drawH) * 0.46;
+
+      return {
+        drawW,
+        drawH,
+        cx: offsetX + drawW * 0.5,
+        capTopY: offsetY + drawH * 0.254,
+        capCy: offsetY + drawH * 0.285,
+        capRx: drawW * 0.034,
+        capRy: drawH * 0.033,
+        neckTopY: offsetY + drawH * 0.316,
+        neckBottomY: offsetY + drawH * 0.354,
+        neckRx: drawW * 0.022,
+        bodyCy: offsetY + drawH * 0.445,
+        bodyRx: drawW * 0.056,
+        bodyRy: drawH * 0.094,
+        leafOuterRx: drawW * 0.071,
+        leafTopY: offsetY + drawH * 0.354,
+        leafBottomY: offsetY + drawH * 0.538,
+        baseY: offsetY + drawH * 0.542
+      };
+    };
+
+    const getBottleHalfWidthAtY = (m, y) => {
+      if (y <= m.capTopY) return 0;
+      if (y <= m.neckTopY) {
+        const u = (y - m.capTopY) / Math.max(1, m.neckTopY - m.capTopY);
+        const capCurve = Math.sin(Math.pow(u, 0.72) * Math.PI * 0.86);
+        return Math.max(m.neckRx * 0.85, m.capRx * capCurve);
+      }
+      if (y <= m.neckBottomY) {
+        const u = (y - m.neckTopY) / Math.max(1, m.neckBottomY - m.neckTopY);
+        const waist = Math.sin(u * Math.PI);
+        const base = m.capRx * 0.66 + (m.bodyRx * 0.78 - m.capRx * 0.66) * u;
+        return base - waist * (m.bodyRx * 0.14);
+      }
+      const v = Math.min(1, (y - m.neckBottomY) / Math.max(1, m.baseY - m.neckBottomY));
+      const bodyArch = Math.sin((0.16 + v * 0.76) * Math.PI);
+      return m.bodyRx * 0.68 + (m.leafOuterRx - m.bodyRx * 0.68) * Math.pow(bodyArch, 0.82);
+    };
+
+    // 1. Pendar cahaya radial murni di belakang botol (tanpa bentuk melebar seperti sayap)
+    const drawAmbientSunGlow = (m, t) => {
+      const breathe = 0.92 + Math.sin(t * 1.1) * 0.08;
+      const glowR = m.bodyRx * 3.1;
+
+      const grad = ctx.createRadialGradient(
+        m.cx,
+        m.bodyCy - m.bodyRy * 0.12,
+        m.bodyRx * 0.35,
+        m.cx,
+        m.bodyCy - m.bodyRy * 0.12,
+        glowR
+      );
+      grad.addColorStop(0, `rgba(255, 242, 202, ${(0.24 * breathe).toFixed(3)})`);
+      grad.addColorStop(0.5, `rgba(244, 194, 114, ${(0.10 * breathe).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(244, 194, 114, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(m.cx, m.bodyCy - m.bodyRy * 0.12, glowR, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    // 2. Riak cincin cahaya tipis yang mengembang & memudar perlahan
+    const drawEtherealLightRipples = (m, t) => {
+      if (reduceMotion) return;
+
+      for (const slot of rippleSlots) {
+        const localTime = (t + slot.delay) % slot.period;
+        const activeDuration = 2.8;
+        if (localTime > activeDuration) continue;
+
+        const p = localTime / activeDuration;
+        const easeOut = 1 - Math.pow(1 - p, 2.2);
+        const alpha = Math.sin(p * Math.PI) * 0.28;
+        if (alpha <= 0.005) continue;
+
+        const rx = m.cx + slot.side * (m.bodyRx * slot.xMult);
+        const ry = m.bodyCy + m.bodyRy * slot.yMult;
+        const radius = m.bodyRx * slot.rMult * (0.35 + 0.65 * easeOut);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rx, ry, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 248, 226, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.05;
+        ctx.stroke();
+
+        // Lapisan pendar sangat halus di sekitar garis cincin
+        ctx.beginPath();
+        ctx.arc(rx, ry, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 224, 156, ${(alpha * 0.42).toFixed(3)})`;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    // 3. Partikel debu emas halus yang berpendar dan melayang naik
+    const drawFloatingStardust = (m, t) => {
+      const topLimit = m.capTopY + m.capRy * 0.12;
+      const bottomLimit = m.baseY + m.bodyRy * 0.12;
+      const travelH = bottomLimit - topLimit;
+
+      for (const p of stardust) {
+        const progress = reduceMotion
+          ? p.progressOffset
+          : (p.progressOffset + t * p.speed) % 1;
+
+        const my = bottomLimit - progress * travelH;
+        const clampedY = Math.max(topLimit, Math.min(m.baseY, my));
+        const silW = getBottleHalfWidthAtY(m, clampedY);
+
+        const fadeEnvelope = Math.sin(progress * Math.PI);
+        const twinkle = reduceMotion
+          ? 0.85
+          : 0.45 + 0.55 * Math.sin(t * p.twinkleFreq + p.phase);
+
+        const driftX = Math.sin(t * p.swayFreq + p.phase) * (m.bodyRx * p.swayAmp);
+        const spread = m.bodyRx * (0.08 + p.lateralSpread * (0.72 + 0.28 * progress));
+        const mx = m.cx + p.side * (silW + spread) + driftX;
+
+        const alpha = fadeEnvelope * twinkle * (p.isBokeh ? 0.65 : 0.92);
+        if (alpha <= 0.02) continue;
+
+        const glowR = p.size * (p.isBokeh ? 4.4 : 3.2);
+        const g = ctx.createRadialGradient(mx, my, 0, mx, my, glowR);
+        g.addColorStop(0, `rgba(255, 253, 242, ${alpha.toFixed(3)})`);
+        g.addColorStop(0.35, `rgba(255, 220, 138, ${(alpha * 0.62).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(255, 220, 138, 0)');
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(mx, my, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!p.isBokeh) {
+          ctx.fillStyle = `rgba(255, 254, 248, ${(alpha * 0.95).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, p.size * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+
+    // 4. Jaga bagian depan botol, tutup mahkota, daun kiri-kanan, dan puncak atas tetap bersih
+    const maskForegroundAndTop = (m) => {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+
+      const traceBottleAndCap = (expand) => {
+        ctx.beginPath();
+        ctx.ellipse(
+          m.cx,
+          m.bodyCy,
+          m.bodyRx * 0.94 + expand,
+          m.bodyRy * 0.96 + expand,
+          0,
+          0,
+          Math.PI * 2
+        );
+
+        const neckW = m.neckRx * 2 + expand * 1.3;
+        ctx.rect(
+          m.cx - neckW * 0.5,
+          m.neckTopY - expand * 0.4,
+          neckW,
+          m.neckBottomY - m.neckTopY + expand * 0.8
+        );
+
+        ctx.ellipse(
+          m.cx,
+          m.capCy,
+          m.capRx * 0.95 + expand,
+          m.capRy * 0.96 + expand,
+          0,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.rect(
+          m.cx - (m.bodyRx * 0.7 + expand),
+          m.bodyCy + m.bodyRy * 0.62,
+          (m.bodyRx * 0.7 + expand) * 2,
+          m.baseY - (m.bodyCy + m.bodyRy * 0.62)
+        );
+      };
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      traceBottleAndCap(2.4);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 1)';
+      traceBottleAndCap(0);
+      ctx.fill();
+
+      const leafPairs = 8;
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < leafPairs; i++) {
+          const t = i / (leafPairs - 1);
+          const arch = Math.sin((0.14 + t * 0.76) * Math.PI);
+          const lx = m.cx + side * (m.bodyRx * 0.84 + (m.leafOuterRx - m.bodyRx * 0.84) * arch);
+          const ly = m.leafTopY + (m.leafBottomY - m.leafTopY) * t;
+          const leafLen = m.bodyRx * (0.24 + arch * 0.12);
+          const leafWid = m.bodyRx * (0.11 + arch * 0.04);
+          const tilt = side * (-0.52 + t * 0.42);
+
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(tilt);
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, leafLen + 1.6, leafWid + 1.3, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 1)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, leafLen, leafWid, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      const clearTopY = m.capTopY - m.capRy * 0.12;
+      const topFadeGrad = ctx.createLinearGradient(0, clearTopY, 0, m.capTopY + m.capRy * 0.28);
+      topFadeGrad.addColorStop(0, 'rgba(0, 0, 0, 1)');
+      topFadeGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = topFadeGrad;
+      ctx.fillRect(0, 0, width, m.capTopY + m.capRy * 0.28);
+
+      ctx.restore();
+    };
+
+    const renderFrame = (now) => {
+      ctx.clearRect(0, 0, width, height);
+      const m = getLayout();
+      const t = reduceMotion ? 0 : now * 0.001;
+
+      ctx.globalCompositeOperation = 'source-over';
+      drawAmbientSunGlow(m, t);
+      drawEtherealLightRipples(m, t);
+      drawFloatingStardust(m, t);
+      maskForegroundAndTop(m);
+    };
+
+    const loop = (now) => {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
+      renderFrame(now);
+      if (!reduceMotion) {
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting || false;
+        if (isVisible && !rafId) {
+          if (reduceMotion) {
+            renderFrame(performance.now());
+          } else {
+            rafId = requestAnimationFrame(loop);
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    const start = () => {
+      resize();
+      observer.observe(section);
+    };
+
+    window.addEventListener(
+      'resize',
+      () => {
+        resize();
+        if (isVisible && reduceMotion) renderFrame(performance.now());
+      },
+      { passive: true }
+    );
+
+    if (frescoImg.complete) {
+      start();
+    } else {
+      frescoImg.addEventListener('load', start, { once: true });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPerfumeDivineAura);
+  } else {
+    initPerfumeDivineAura();
+  }
+})();
+</script>
+</body>
+</html>

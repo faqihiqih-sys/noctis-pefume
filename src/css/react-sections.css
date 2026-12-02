@@ -1,0 +1,1427 @@
+@font-face {
+  font-family: 'BelieveStronger';
+  src: url('../fonts/BelieveStronger.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* NOCTIS REACT SECTIONS */
+
+#noctis-react-sections {
+  --bg: #0a0a0a;
+  --gold: #d4af37;
+  --gold-bright: #f7ead8;
+  --gold-dim: #7c5e24;
+  --text: #faf4eb;
+  --muted: #a69c8e;
+  --border: rgba(212, 175, 55, 0.22);
+  --border-bright: rgba(250, 244, 235, 0.58);
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-brush: 'BelieveStronger', cursive;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+#noctis-react-sections * {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TOP EXTRAITS
+   ========================================================= */
+
+#noctis-react-sections .top-extraits-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  color: #f9f9f9;
+  overflow-x: clip;
+  padding: clamp(48px, 6.2vw, 110px) clamp(24px, 9.6vw, 185px) clamp(56px, 6.2vw, 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#noctis-react-sections .extrait-title {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  margin: 0 auto clamp(42px, 3.65vw, 70px);
+  font-family: var(--font-editorial);
+  font-size: clamp(42px, 5.20833vw, 100px);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 1px;
+  line-height: 0.92;
+  text-align: center;
+  text-transform: uppercase;
+  color: #f9f9f9;
+  user-select: none;
+  cursor: default;
+  z-index: 1;
+}
+
+#noctis-react-sections .extrait-title-default,
+#noctis-react-sections .extrait-title-brush {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#noctis-react-sections .extrait-title-default {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#noctis-react-sections .extrait-title-brush {
+  opacity: 0;
+  transform: rotate(-2.5deg) scale(0.95);
+  font-family: var(--font-brush);
+  font-size: clamp(38px, 4.9vw, 94px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+  white-space: nowrap;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+#noctis-react-sections .extrait-title:hover .extrait-title-default {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+#noctis-react-sections .extrait-title:hover .extrait-title-brush {
+  opacity: 1;
+  transform: rotate(-1.5deg) scale(1);
+}
+
+#noctis-react-sections .extraits-frame-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: clamp(24px, 2.08333vw, 40px);
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+#noctis-react-sections .extraits-left-col {
+  grid-column: 1;
+  align-self: end;
+  margin: 0 0 clamp(44px, 4.58333vw, 88px);
+}
+
+#noctis-react-sections .extraits-roman-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 0.677vw, 13px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#noctis-react-sections .extrait-row-item {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(32px, 5.2vw, 100px);
+  color: #f9f9f9;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 0.78125vw, 15px);
+  font-weight: 400;
+  opacity: 0.5;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  outline: none;
+}
+
+#noctis-react-sections .extrait-row-item:hover,
+#noctis-react-sections .extrait-row-item:focus-visible,
+#noctis-react-sections .extrait-row-item.is-active {
+  opacity: 1;
+}
+
+#noctis-react-sections .extrait-row-name {
+  flex: 0 0 auto;
+  width: clamp(130px, 10.9375vw, 210px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#noctis-react-sections .extrait-row-item.is-active .extrait-row-name,
+#noctis-react-sections .extrait-row-item:hover .extrait-row-name {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#noctis-react-sections .extrait-roman-tag {
+  flex: 0 0 auto;
+  font-family: var(--font-editorial);
+  font-size: clamp(15px, 0.9375vw, 18px);
+}
+
+#noctis-react-sections .extraits-center-col {
+  grid-column: 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+#noctis-react-sections .extrait-shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  width: 100%;
+  height: 80%;
+  z-index: 3;
+  pointer-events: none;
+  translate: 0 0;
+  transition: translate 0.65s cubic-bezier(0.65, 0, 0.3, 1);
+  will-change: translate;
+}
+
+#noctis-react-sections .active-bottle-render {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#noctis-react-sections .extrait-product-stage {
+  position: absolute;
+  left: 50%;
+  top: -8%;
+  width: 90%;
+  height: 116%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(1);
+  transition: filter 0.6s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(var(--product-parallax-x, 0px), var(--product-parallax-y, 0px), 0);
+  will-change: filter, transform;
+}
+
+#noctis-react-sections .extrait-product-svg,
+#noctis-react-sections .extrait-product-img {
+  width: auto;
+  height: 82%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.72));
+  animation: extraitBottleFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes extraitBottleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+#noctis-react-sections .top-extraits-section.is-revealed .extrait-shelf {
+  translate: 0 120%;
+}
+
+#noctis-react-sections .top-extraits-section.is-revealed .extrait-product-stage {
+  filter: grayscale(0);
+}
+
+#noctis-react-sections .top-extraits-section.is-instant .extrait-shelf,
+#noctis-react-sections .top-extraits-section.is-instant .extrait-product-stage {
+  transition: none !important;
+}
+
+#noctis-react-sections .ruler-ticks-left,
+#noctis-react-sections .ruler-ticks-right {
+  position: absolute;
+  top: 8%;
+  bottom: 3%;
+  width: clamp(12px, 1.04167vw, 20px);
+  z-index: 4;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    rgba(250, 250, 250, 0.5) 0px,
+    rgba(250, 250, 250, 0.5) 1px,
+    transparent 0px,
+    transparent 16px
+  );
+}
+
+#noctis-react-sections .ruler-ticks-left {
+  left: 0;
+}
+
+#noctis-react-sections .ruler-ticks-right {
+  right: 0;
+}
+
+#noctis-react-sections .giant-outline-num {
+  position: absolute;
+  right: clamp(8px, 1.04167vw, 20px);
+  bottom: clamp(2px, 0.208333vw, 4px);
+  z-index: 2;
+  font-family: var(--font-editorial);
+  font-size: clamp(88px, 9.375vw, 180px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(250, 250, 250, 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+#noctis-react-sections .extrait-cta-wrap {
+  margin: clamp(32px, 2.8125vw, 54px) auto 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+#noctis-react-sections .oval-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  color: #f9f9f9;
+  width: clamp(220px, 18.75vw, 360px);
+  height: clamp(46px, 3.02083vw, 58px);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: scale 0.25s ease, color 0.25s ease;
+}
+
+#noctis-react-sections .oval-btn::before,
+#noctis-react-sections .oval-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(250, 244, 235, 0.65);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+#noctis-react-sections .oval-btn::before {
+  transform: rotate(-3.5deg) scaleX(1.03);
+}
+
+#noctis-react-sections .oval-btn::after {
+  transform: rotate(2.8deg) scaleY(0.95);
+  border-color: rgba(250, 244, 235, 0.45);
+}
+
+#noctis-react-sections .oval-btn:hover {
+  scale: 0.96;
+  color: var(--gold-bright);
+}
+
+#noctis-react-sections .oval-btn:hover::before {
+  transform: rotate(3deg) scaleX(1.05);
+  border-color: var(--gold-bright);
+}
+
+#noctis-react-sections .oval-btn:hover::after {
+  transform: rotate(-3deg) scaleY(1.02);
+  border-color: var(--gold);
+}
+
+#noctis-react-sections .oval-btn:active {
+  scale: 0.94;
+}
+
+#noctis-react-sections .home-swipe {
+  display: none;
+}
+
+/* =========================================================
+   TRENDING AUCTIONS
+   ========================================================= */
+
+#noctis-react-sections .trend-section {
+  background-color: #0a0a0a;
+  color: #f9f9f9;
+  overflow-x: clip;
+  padding-block: clamp(64px, 6.77083vw, 130px);
+  position: relative;
+}
+
+#noctis-react-sections .trend__title {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  width: min(89vw, 1710px);
+  margin: 0 auto clamp(42px, 3.64583vw, 70px);
+  font-family: var(--font-editorial);
+  font-size: clamp(42px, 5.20833vw, 100px);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 1px;
+  line-height: 0.92;
+  text-align: left;
+  text-transform: uppercase;
+  color: #f9f9f9;
+  user-select: none;
+  cursor: default;
+}
+
+#noctis-react-sections .trend__title:hover .extrait-title-default {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+#noctis-react-sections .trend__title:hover .extrait-title-brush {
+  opacity: 1;
+  transform: rotate(-1.5deg) scale(1);
+}
+
+#noctis-react-sections .trend__slider-wrap {
+  position: relative;
+  width: 100%;
+}
+
+#noctis-react-sections .trend__track {
+  --trend-offset: max(0px, calc((100vw - min(89vw, 1710px)) / 2));
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-inline: var(--trend-offset);
+  cursor: grab;
+  user-select: none;
+}
+
+#noctis-react-sections .trend__track:active {
+  cursor: grabbing;
+}
+
+#noctis-react-sections .trend__track::-webkit-scrollbar {
+  display: none;
+}
+
+#noctis-react-sections .trend__card {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  scroll-snap-align: start;
+}
+
+#noctis-react-sections .trend__nav {
+  background: transparent;
+  border: 0;
+  color: #f9f9f9;
+  cursor: pointer;
+  display: grid;
+  height: clamp(40px, 2.91667vw, 56px);
+  opacity: 0.7;
+  padding: 0;
+  place-items: center;
+  position: absolute;
+  top: 30%;
+  transition: opacity 0.2s ease;
+  width: clamp(40px, 2.91667vw, 56px);
+  z-index: 3;
+}
+
+#noctis-react-sections .trend__nav:hover:not([disabled]) {
+  opacity: 1;
+}
+
+#noctis-react-sections .trend__nav[disabled] {
+  cursor: default;
+  opacity: 0.15;
+}
+
+#noctis-react-sections .trend__nav--prev {
+  left: clamp(10px, 1.45833vw, 28px);
+}
+
+#noctis-react-sections .trend__nav--next {
+  right: clamp(10px, 1.45833vw, 28px);
+}
+
+#noctis-react-sections .trend__media {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  padding-inline: 12.5%;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: clamp(8px, 0.8vw, 14px);
+}
+
+#noctis-react-sections .trend__bottle-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#noctis-react-sections .trend__bottle-wrap .extrait-product-svg {
+  height: 92%;
+  animation: none;
+}
+
+#noctis-react-sections .trend__product-img {
+  display: block;
+  height: 92%;
+  width: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+#noctis-react-sections .trend__glow-bar {
+  aspect-ratio: 927.08 / 357.08;
+  bottom: 3%;
+  height: auto;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  translate: -50% calc(15.19% + clamp(20px, 1.97917vw, 38px));
+  width: 63%;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(173, 102, 70, 0.56) 0%,
+    rgba(173, 102, 70, 0.22) 45%,
+    transparent 74%
+  );
+  filter: blur(16px);
+}
+
+#noctis-react-sections .trend__head {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: clamp(12px, 0.833333vw, 16px);
+}
+
+#noctis-react-sections .trend__title-col {
+  min-width: 0;
+}
+
+#noctis-react-sections .trend__name {
+  margin: 0;
+  color: #f9f9f9;
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 1.875vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+#noctis-react-sections .trend__sub {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-editorial);
+  font-size: clamp(18px, 1.5625vw, 30px);
+  font-style: italic;
+  margin: clamp(3px, 0.208333vw, 4px) 0 0;
+  text-transform: uppercase;
+}
+
+#noctis-react-sections .trend__label {
+  color: #f9f9f9;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.14583vw, 22px);
+  font-weight: 700;
+}
+
+#noctis-react-sections .trend__time {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 5px;
+  text-align: right;
+}
+
+#noctis-react-sections .trend__timer {
+  color: #f9f9f9;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.14583vw, 22px);
+  font-weight: 400;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+#noctis-react-sections .trend__current {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(6px, 0.416667vw, 8px) 0 clamp(14px, 0.9375vw, 18px);
+}
+
+#noctis-react-sections .trend__current .trend__label {
+  color: #f9f9f9;
+  font-size: clamp(14px, 1.04167vw, 20px);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#noctis-react-sections .trend__amount {
+  color: #ad6646;
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.45833vw, 28px);
+  font-weight: 700;
+}
+
+#noctis-react-sections .trend__cta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+#noctis-react-sections .trend__bid,
+#noctis-react-sections .trend__details {
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-grid;
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.729167vw, 14px);
+  height: clamp(44px, 2.70833vw, 52px);
+  letter-spacing: 1px;
+  padding: 0 clamp(20px, 1.5625vw, 30px);
+  place-items: center;
+  text-transform: uppercase;
+  transition: scale 0.25s ease, background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+#noctis-react-sections .trend__details {
+  background: rgb(26, 27, 30);
+  border: 1px solid transparent;
+  color: #f9f9f9;
+}
+
+#noctis-react-sections .trend__details:hover {
+  background: rgb(35, 36, 39);
+  scale: 0.96;
+}
+
+#noctis-react-sections .trend__bid {
+  background: #f9f9f9;
+  border: 0;
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+#noctis-react-sections .trend__bid:hover {
+  opacity: 0.85;
+  scale: 0.96;
+}
+
+#noctis-react-sections .trend__bid:active,
+#noctis-react-sections .trend__details:active {
+  scale: 0.94;
+}
+
+#noctis-react-sections .trend__viewall-wrap {
+  margin: clamp(32px, 2.8125vw, 54px) auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================================
+   LATEST FROM REBORN
+   ========================================================= */
+
+#noctis-react-sections .lreborn-section {
+  background-color: #0a0a0a;
+  color: #f9f9f9;
+  overflow-x: clip;
+  padding-block: clamp(64px, 6.77083vw, 130px);
+  position: relative;
+}
+
+#noctis-react-sections .lreborn__decor {
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+#noctis-react-sections .lreborn__glow {
+  background: radial-gradient(closest-side, rgba(173, 102, 70, 0.28) 0, transparent 76%);
+  height: 40vw;
+  position: absolute;
+  right: -8vw;
+  top: 20%;
+  width: 44vw;
+}
+
+#noctis-react-sections .lreborn__title {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  margin: 0 auto clamp(90px, 8.59375vw, 165px);
+  font-family: var(--font-editorial);
+  font-size: clamp(42px, 5.20833vw, 100px);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 1px;
+  line-height: 0.92;
+  text-align: center;
+  text-transform: uppercase;
+  color: #f9f9f9;
+  user-select: none;
+  cursor: default;
+  z-index: 1;
+}
+
+#noctis-react-sections .lreborn__title:hover .extrait-title-default {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+#noctis-react-sections .lreborn__title:hover .extrait-title-brush {
+  opacity: 1;
+  transform: rotate(-1.5deg) scale(1);
+}
+
+#noctis-react-sections .lreborn__body {
+  margin-inline: auto;
+  position: relative;
+  width: min(89vw, 1710px);
+  z-index: 1;
+}
+
+#noctis-react-sections .lreborn__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#noctis-react-sections .lreborn__row {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgb(130, 130, 130);
+  display: grid;
+  font-family: var(--font-sans);
+  gap: clamp(12px, 1.04167vw, 20px);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 5.5fr);
+  align-items: center;
+  padding: clamp(11px, 0.78125vw, 15px) 0;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  outline: none;
+}
+
+#noctis-react-sections .lreborn__list li:last-child .lreborn__row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#noctis-react-sections .lreborn__row.is-active,
+#noctis-react-sections .lreborn__row:hover,
+#noctis-react-sections .lreborn__row:focus-visible {
+  color: #f9f9f9;
+}
+
+#noctis-react-sections .lreborn__row-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(14px, 0.9375vw, 18px);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#noctis-react-sections .lreborn__row-meta {
+  font-size: clamp(13px, 0.78125vw, 15px);
+  letter-spacing: 0.5px;
+  opacity: 0.95;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#noctis-react-sections .lreborn__row-date {
+  font-size: clamp(13px, 0.78125vw, 15px);
+  letter-spacing: 0;
+  text-align: left;
+  white-space: pre;
+}
+
+#noctis-react-sections .lreborn__figure {
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 720 / 368;
+  background: rgb(14, 14, 14);
+  border-radius: 6px;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 48%;
+  z-index: 2;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+#noctis-react-sections .lreborn__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  margin: 0;
+}
+
+#noctis-react-sections .lreborn__diorama {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+#noctis-react-sections .lreborn__diorama-desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(180deg, rgba(28, 19, 12, 0.85) 0%, rgba(10, 7, 5, 0.96) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#noctis-react-sections .lreborn__diorama-bottle {
+  position: relative;
+  z-index: 2;
+  height: 76%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-6%);
+}
+
+#noctis-react-sections .lreborn__diorama-bottle .extrait-product-svg {
+  height: 100%;
+  animation: none;
+}
+
+#noctis-react-sections .lreborn__diorama-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#noctis-react-sections .lreborn__diorama-caption span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(250, 244, 235, 0.6);
+}
+
+#noctis-react-sections .lreborn__diorama-caption strong {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: #f9f9f9;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+#noctis-react-sections .enigma-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 8500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+#noctis-react-sections .modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 3, 3, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+#noctis-react-sections .modal-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  background: #0a0907;
+  border: 1px solid var(--gold-dim);
+  padding: 2rem;
+}
+
+#noctis-react-sections .modal-card.small {
+  max-width: 460px;
+}
+
+#noctis-react-sections .modal-serif-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin: 0 0 0.5rem;
+}
+
+#noctis-react-sections .modal-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+#noctis-react-sections .bid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+#noctis-react-sections .bid-form input {
+  background: #030303;
+  border: 1px solid var(--border-bright);
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+#noctis-react-sections .error-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #f87171;
+  margin-top: 0.6rem;
+}
+
+#noctis-react-sections .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+#noctis-react-sections .mono-gold {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+#noctis-react-sections .close-x {
+  background: none;
+  border: none;
+  color: var(--gold-bright);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+#noctis-react-sections .form-group {
+  margin-bottom: 1.25rem;
+}
+
+#noctis-react-sections .pill-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.6rem;
+}
+
+#noctis-react-sections .pill-radio {
+  border: 1px solid var(--border);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  position: relative;
+}
+
+#noctis-react-sections .pill-radio input {
+  position: absolute;
+  opacity: 0;
+}
+
+#noctis-react-sections .pill-radio:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold-bright);
+}
+
+#noctis-react-sections .decoder-result {
+  margin-top: 1.4rem;
+  padding: 1.2rem;
+  border: 1px solid var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1023px) {
+  #noctis-react-sections .extraits-frame-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #noctis-react-sections .extraits-center-col {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  #noctis-react-sections .extraits-left-col {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+
+  #noctis-react-sections .extrait-row-item {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  #noctis-react-sections .extrait-row-name {
+    width: auto;
+    flex: 1;
+  }
+
+  #noctis-react-sections .home-swipe {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #noctis-react-sections .home-swipe::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-top: 1px solid rgba(250, 250, 250, 0.85);
+    border-right: 1px solid rgba(250, 250, 250, 0.85);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+  }
+
+  #noctis-react-sections .home-swipe--prev {
+    left: 6px;
+  }
+
+  #noctis-react-sections .home-swipe--prev::after {
+    rotate: -135deg;
+  }
+
+  #noctis-react-sections .home-swipe--next {
+    right: 6px;
+  }
+
+  #noctis-react-sections .home-swipe--next::after {
+    rotate: 45deg;
+  }
+
+  #noctis-react-sections .home-swipe[disabled] {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  #noctis-react-sections .lreborn__title {
+    margin-bottom: clamp(42px, 6vw, 70px);
+  }
+
+  #noctis-react-sections .lreborn__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #noctis-react-sections .lreborn__figure {
+    margin-block-end: 24px;
+    order: -1;
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+  }
+
+  #noctis-react-sections .lreborn__row {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.4fr) auto;
+  }
+
+  #noctis-react-sections .lreborn__row-spacer {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  #noctis-react-sections .trend__track {
+    gap: 96px;
+  }
+
+  #noctis-react-sections .trend__card {
+    flex: 0 0 calc((100% - 96px * 0.4) / 1.4);
+  }
+}
+
+@media (min-width: 1200px) {
+  #noctis-react-sections .trend__track {
+    gap: 96px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4.1vw;
+  }
+
+  #noctis-react-sections .trend__card {
+    flex: 0 0 calc((100% - 192px) / 3);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  #noctis-react-sections .extrait-title,
+  #noctis-react-sections .trend__title,
+  #noctis-react-sections .lreborn__title {
+    font-size: clamp(26px, 7.4vw, 42px);
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  #noctis-react-sections .trend__title,
+  #noctis-react-sections .lreborn__title {
+    width: min(89vw, 1710px);
+  }
+
+  #noctis-react-sections .extrait-title-brush {
+    font-size: clamp(24px, 6.8vw, 38px);
+  }
+
+  #noctis-react-sections .trend__card {
+    flex: 0 0 calc(100vw - 2 * var(--trend-offset));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #noctis-react-sections .extrait-product-svg,
+  #noctis-react-sections .extrait-product-img {
+    animation: none;
+  }
+
+  #noctis-react-sections .extrait-shelf,
+  #noctis-react-sections .extrait-product-stage,
+  #noctis-react-sections .extrait-title-default,
+  #noctis-react-sections .extrait-title-brush,
+  #noctis-react-sections .oval-btn,
+  #noctis-react-sections .trend__bid,
+  #noctis-react-sections .trend__details,
+  #noctis-react-sections .lreborn__row {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* REMOVE TOP BORDER - TOP EXTRAITS */
+
+#noctis-react-sections #top-extraits .extraits-center-col {
+  border-top: none !important;
+}
+
+#noctis-react-sections #top-extraits .extraits-center-col::after {
+  border-top: none !important;
+}
+
+/* Desktop Trending Auctions: keep three fixed slots and animate each bottle in sequence. */
+@keyframes trendBottleEnterNext {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateX(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes trendBottleEnterPrev {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateX(-18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes trendAuctionInfoEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1200px) {
+  #noctis-react-sections .trend__track {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  #noctis-react-sections .trend__card--entering-next .trend__bottle-wrap {
+    animation: trendBottleEnterNext 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #noctis-react-sections .trend__card--entering-prev .trend__bottle-wrap {
+    animation: trendBottleEnterPrev 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #noctis-react-sections .trend__card--entering .trend__head,
+  #noctis-react-sections .trend__card--entering .trend__current,
+  #noctis-react-sections .trend__card--entering .trend__cta {
+    animation: trendAuctionInfoEnter 420ms ease both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #noctis-react-sections .trend__card--entering-next .trend__bottle-wrap,
+  #noctis-react-sections .trend__card--entering-prev .trend__bottle-wrap,
+  #noctis-react-sections .trend__card--entering .trend__head,
+  #noctis-react-sections .trend__card--entering .trend__current,
+  #noctis-react-sections .trend__card--entering .trend__cta {
+    animation: none;
+  }
+}
+
+/* MOBILE ONLY — Trending Auctions */
+@media (max-width: 767px) {
+  #noctis-react-sections .trend-section {
+    padding-block: 46px 58px !important;
+  }
+
+  #noctis-react-sections .trend__title {
+  width: calc(100% - 32px) !important;
+  margin: 0 auto 26px !important;
+  justify-items: center !important;
+  text-align: center !important;
+  font-size: clamp(25px, 7.2vw, 30px) !important;
+  line-height: 1 !important;
+}
+
+  #noctis-react-sections .trend__slider-wrap {
+    width: 100% !important;
+  }
+
+  #noctis-react-sections .trend__track {
+    --trend-offset: 16px;
+    gap: 16px !important;
+    padding-inline: var(--trend-offset) !important;
+    scroll-padding-inline: var(--trend-offset) !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #noctis-react-sections .trend__card {
+    flex: 0 0 calc(100vw - 32px) !important;
+    width: calc(100vw - 32px) !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+  }
+
+  #noctis-react-sections .trend__media {
+    aspect-ratio: 4 / 3 !important;
+    margin-bottom: 8px !important;
+  }
+
+  #noctis-react-sections .trend__head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+    padding-inline: 6px !important;
+    box-sizing: border-box !important;
+  }
+
+  #noctis-react-sections .trend__title-col {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #noctis-react-sections .trend__name {
+    min-height: 0 !important;
+    font-size: clamp(18px, 5.4vw, 21px) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.02em !important;
+    overflow-wrap: normal !important;
+  }
+
+  #noctis-react-sections .trend__sub {
+    margin: 4px 0 0 !important;
+    font-size: clamp(14px, 4.1vw, 16px) !important;
+    line-height: 1.2 !important;
+  }
+
+  #noctis-react-sections .trend__time {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  #noctis-react-sections .trend__time .trend__label {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  #noctis-react-sections .trend__timer {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  #noctis-react-sections .trend__current {
+    align-items: baseline !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin: 12px 0 14px !important;
+    padding-inline: 6px !important;
+    box-sizing: border-box !important;
+    line-height: 1.2 !important;
+  }
+
+  #noctis-react-sections .trend__current .trend__label {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  #noctis-react-sections .trend__current .trend__amount {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+  }
+
+  #noctis-react-sections .trend__cta {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-top: 0 !important;
+    padding-inline: 6px !important;
+    box-sizing: border-box !important;
+  }
+
+  #noctis-react-sections .trend__details,
+  #noctis-react-sections .trend__bid {
+    height: 42px !important;
+    min-height: 42px !important;
+    padding-inline: 16px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.7px !important;
+    white-space: nowrap !important;
+  }
+
+  #noctis-react-sections .trend__nav {
+    top: 31% !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #noctis-react-sections .trend__nav--prev {
+    left: 3px !important;
+  }
+
+  #noctis-react-sections .trend__nav--next {
+    right: 3px !important;
+  }
+
+  #noctis-react-sections .trend__viewall-wrap {
+    margin: 38px auto 0 !important;
+  }
+
+  /* Same directional bottle and information entrance as desktop. */
+  #noctis-react-sections .trend__card--entering-next .trend__bottle-wrap {
+    animation: trendBottleEnterNext 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #noctis-react-sections .trend__card--entering-prev .trend__bottle-wrap {
+    animation: trendBottleEnterPrev 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #noctis-react-sections .trend__card--entering .trend__head,
+  #noctis-react-sections .trend__card--entering .trend__current,
+  #noctis-react-sections .trend__card--entering .trend__cta {
+    animation: trendAuctionInfoEnter 420ms ease both;
+  }
+}
