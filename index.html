@@ -275,12 +275,12 @@
     }
 
     /* =========================================================
-       NOCTIS VAULT — ROUNDED GLASS POPOVERS (NO FULL-SCREEN BLUR)
+       NOCTIS VAULT — ROUNDED GLASS POPOVERS (ABOVE MENU, NO FULL-SCREEN BLUR)
        ========================================================= */
     .vault-glass-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 2790;
+      z-index: 10040;
       background: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -300,15 +300,15 @@
       position: fixed;
       top: var(--toast-top, 64px);
       left: var(--toast-left, 50%);
-      z-index: 2800;
+      z-index: 10050;
       width: min(338px, calc(100vw - 24px));
       padding: 15px 17px 16px;
       border-radius: 22px;
       background: linear-gradient(
         155deg,
         rgba(255, 255, 255, 0.12) 0%,
-        rgba(20, 19, 25, 0.52) 48%,
-        rgba(11, 11, 16, 0.64) 100%
+        rgba(20, 19, 25, 0.56) 48%,
+        rgba(11, 11, 16, 0.68) 100%
       );
       backdrop-filter: blur(18px) saturate(165%);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
@@ -564,7 +564,7 @@
     #footerDocModal.footer-doc-modal {
       position: fixed;
       inset: 0;
-      z-index: 2500;
+      z-index: 10060;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2087,7 +2087,7 @@
       });
     })();
 
-    // Vault Account & Cart Rounded Glass Popovers Directly Below Clicked Trigger (Hero & Full Menu)
+    // Vault Account & Cart Rounded Glass Popovers Directly Below Clicked Trigger (Keep Menu Open)
     (function initVaultRoundedGlassPopovers() {
       const accountTriggers = document.querySelectorAll('.js-account-trigger');
       const cartTriggers = document.querySelectorAll('#cartTrigger, .menu-cart-trigger');
@@ -2200,12 +2200,13 @@
           hideTimer = null;
         }
 
+        positionBelowAnchor(targetToast, anchorEl);
+
         otherToast.classList.remove('is-visible', 'is-shake');
         otherToast.setAttribute('aria-hidden', 'true');
 
         activePopover = targetToast;
         activeAnchor = anchorEl;
-        positionBelowAnchor(targetToast, anchorEl);
 
         targetToast.classList.remove('is-shake');
         if (barEl) {
@@ -2289,6 +2290,8 @@
         decoderBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           hideAll();
+          const menuCloseBtn = document.getElementById('menuCloseBtn');
+          if (menuCloseBtn) menuCloseBtn.click();
           const decoderTrigger = document.querySelector('.open-decoder');
           if (decoderTrigger) decoderTrigger.click();
         });
@@ -2486,7 +2489,6 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    // Algoritma midpoint displacement seperti sebelumnya (lekukan alami tanpa zigzag rapat)
     const subdivideBolt = (x1, y1, x2, y2, displace, depth) => {
       if (depth <= 0) return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
       const dx = x2 - x1;
@@ -2505,7 +2507,6 @@
     };
 
     const createStrike = () => {
-      // Pertahankan arah kemunculan: atas (46%), samping kiri (27%), samping kanan (27%)
       const roll = Math.random();
       const originType = roll < 0.46 ? 'top' : roll < 0.73 ? 'left' : 'right';
 
@@ -2552,7 +2553,6 @@
         5
       );
 
-      // Cabang utama & sub-ranting
       const branches = [];
       const primaryCount = 2 + Math.floor(Math.random() * 2);
 
@@ -2600,7 +2600,6 @@
         }
       }
 
-      // Lapisan awan yang menutupi sebagian petir
       const isCloudVeiled = Math.random() < 0.68;
       const cloudVeils = [];
 
@@ -2844,7 +2843,6 @@
     let isVisible = false;
     let rafId = null;
 
-    // 68 partikel debu emas halus yang melayang naik secara alami di sekitar sisi botol & daun
     const stardust = Array.from({ length: 68 }, (_, idx) => {
       const side = idx % 2 === 0 ? -1 : 1;
       const goldenRatio = (idx * 0.61803398875) % 1;
@@ -2862,7 +2860,6 @@
       };
     });
 
-    // Riak cincin cahaya tipis yang muncul bergantian dan memudar halus
     const rippleSlots = [
       { side: -1, xMult: 1.45, yMult: -0.05, rMult: 0.52, period: 6.4, delay: 0.4 },
       { side: 1,  xMult: 1.32, yMult: 0.12,  rMult: 0.48, period: 6.4, delay: 2.5 },
@@ -2927,7 +2924,6 @@
       return m.bodyRx * 0.68 + (m.leafOuterRx - m.bodyRx * 0.68) * Math.pow(bodyArch, 0.82);
     };
 
-    // 1. Pendar cahaya radial murni di belakang botol (tanpa bentuk melebar seperti sayap)
     const drawAmbientSunGlow = (m, t) => {
       const breathe = 0.92 + Math.sin(t * 1.1) * 0.08;
       const glowR = m.bodyRx * 3.1;
@@ -2950,7 +2946,6 @@
       ctx.fill();
     };
 
-    // 2. Riak cincin cahaya tipis yang mengembang & memudar perlahan
     const drawEtherealLightRipples = (m, t) => {
       if (reduceMotion) return;
 
@@ -2975,7 +2970,6 @@
         ctx.lineWidth = 1.05;
         ctx.stroke();
 
-        // Lapisan pendar sangat halus di sekitar garis cincin
         ctx.beginPath();
         ctx.arc(rx, ry, radius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(255, 224, 156, ${(alpha * 0.42).toFixed(3)})`;
@@ -2985,7 +2979,6 @@
       }
     };
 
-    // 3. Partikel debu emas halus yang berpendar dan melayang naik
     const drawFloatingStardust = (m, t) => {
       const topLimit = m.capTopY + m.capRy * 0.12;
       const bottomLimit = m.baseY + m.bodyRy * 0.12;
@@ -3032,7 +3025,6 @@
       }
     };
 
-    // 4. Jaga bagian depan botol, tutup mahkota, daun kiri-kanan, dan puncak atas tetap bersih
     const maskForegroundAndTop = (m) => {
       ctx.save();
       ctx.globalCompositeOperation = 'destination-out';
